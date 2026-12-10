@@ -287,6 +287,16 @@
   <!-- REVIEW QUIZ -->
   <style>
     .score-banner{background:var(--gold-bg);border-radius:4px;padding:14px 18px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+    .submit-box{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:18px 20px;margin-top:20px;}
+    .submit-box label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--navy);}
+    .submit-box input[type=text]{width:100%;max-width:280px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-family:inherit;font-size:.95rem;margin-bottom:12px;}
+    .submit-btn{background:var(--crimson);color:#fff;border:none;border-radius:4px;padding:10px 22px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    .submit-btn:hover{background:#7d1627;}
+    .submit-btn:disabled{opacity:.6;cursor:default;}
+    .submit-msg{margin-top:10px;font-size:.88rem;display:none;}
+    .submit-msg.show{display:block;}
+    .submit-msg.good{color:#1f6b3d;}
+    .submit-msg.bad{color:#9c3320;}
   </style>
   <section class="card">
     <h2><span class="step-badge">4</span>Review Questions</h2>
@@ -335,6 +345,15 @@
       <button class="opt" data-correct="true">0</button>
       <button class="opt" data-correct="false">1/2</button>
       <div class="feedback"></div>
+    </div>
+
+    <div class="submit-box">
+      <label for="studentName">Your name</label>
+      <input type="text" id="studentName" placeholder="e.g. Aiden">
+      <div>
+        <button class="submit-btn" id="submitBtn" type="button">Submit Results</button>
+      </div>
+      <div class="submit-msg" id="submitMsg"></div>
     </div>
   </section>
 
@@ -540,6 +559,55 @@
       });
     });
   }
+
+  // ---- Submit to Google Sheet ----
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLfQABooT78IoxVmwR2ThKXZgkPYgTsOnvmGBVvW8AAP0OJ6KTg31ki5tsmNeGW9EZ/exec';
+  var ASSIGNMENT_NAME = '2026-12-09-equivalent-expressions';
+
+  function currentScore(){
+    var reviewQs = ['r1','r2','r3','r4','r5'];
+    var score = 0;
+    reviewQs.forEach(function(id){
+      var q = document.querySelector('.q[data-q="'+id+'"]');
+      var picked = q.querySelector('.opt.correct, .opt.incorrect');
+      if(picked && picked.classList.contains('correct') && picked.getAttribute('data-correct')==='true'){
+        score++;
+      }
+    });
+    return score;
+  }
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitMsg = document.getElementById('submitMsg');
+  submitBtn.addEventListener('click', function(){
+    var name = document.getElementById('studentName').value.trim();
+    if(!name){
+      submitMsg.textContent = 'Please enter your name first.';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    var payload = {
+      student: name,
+      assignment: ASSIGNMENT_NAME,
+      section: 'Review Quiz',
+      score: currentScore(),
+      total: 5
+    };
+    fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function(){
+        submitMsg.textContent = 'Submitted! Score: ' + payload.score + ' / ' + payload.total + '.';
+        submitMsg.className = 'submit-msg show good';
+        submitBtn.textContent = 'Submitted';
+      })
+      .catch(function(){
+        submitMsg.textContent = 'Something went wrong sending your results. Please try again.';
+        submitMsg.className = 'submit-msg show bad';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Results';
+      });
+  });
 })();
 </script>
 </body>
