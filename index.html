@@ -6,35 +6,81 @@
 <title>Aiden's Maths Assignments</title>
 <style>
   :root{
-    --bg:#faf7f2; --card:#ffffff; --ink:#2d2a26; --sub:#6b645a;
-    --accent:#6b5ce7; --line:#e7e1d8;
+    --navy:#162447; --crimson:#9b1c31; --gold:#c9a227;
+    --bg:#faf6ec; --card:#ffffff; --ink:#20201c; --sub:#6a6558;
+    --line:#e3dcc8;
   }
   *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;}
-  header{background:linear-gradient(135deg,#6b5ce7,#8a4fd1);color:#fff;padding:32px 20px;}
-  .wrap{max-width:760px;margin:0 auto;padding:0 16px;}
-  header h1{margin:0 0 6px;font-size:1.6rem;}
-  header p{margin:0;opacity:.9;font-size:.95rem;}
-  main{padding:28px 16px 60px;}
-  .list{display:flex;flex-direction:column;gap:14px;margin-top:18px;}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;color:var(--ink);transition:.15s;}
-  .item:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(107,92,231,.12);}
-  .item .meta{display:flex;flex-direction:column;gap:3px;}
-  .item .date{font-size:.78rem;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;}
-  .item .title{font-size:1.05rem;font-weight:600;}
-  .badge{background:#eee8fc;color:var(--accent);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;}
-  .arrow{color:var(--accent);font-size:1.3rem;flex-shrink:0;}
-  .empty-note{color:var(--sub);font-size:.9rem;margin-top:24px;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.55;
+  }
+
+  header{
+    position:relative;background:var(--navy);color:#fff;
+    padding:40px 20px 30px;overflow:hidden;
+    border-bottom:5px solid var(--gold);
+  }
+  header::before{
+    content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48dGV4dCB4PSI2IiB5PSIzNCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IndoaXRlIj7OozwvdGV4dD48dGV4dCB4PSI4OCIgeT0iNzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSI+z4A8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjEyMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IndoaXRlIj7iiKs8L3RleHQ+PHRleHQgeD0iMTA0IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSI+eMKyPC90ZXh0Pjwvc3ZnPg==");
+    background-repeat:repeat;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px;position:relative;}
+  .crest{
+    width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+    font-size:1.3rem;color:var(--gold);font-family:Georgia,serif;font-weight:700;
+  }
+  header h1{margin:0 0 4px;font-size:1.9rem;font-weight:700;letter-spacing:.01em;}
+  header p.kicker{
+    margin:0 0 10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;
+  }
+  header p.tagline{margin:0;opacity:.88;font-size:.95rem;font-style:italic;}
+
+  main{padding:34px 16px 50px;}
+  .section-label{
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sub);margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px;
+  }
+  .list{display:flex;flex-direction:column;gap:14px;}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-left:4px solid var(--crimson);
+    border-radius:4px;padding:18px 22px;display:flex;justify-content:space-between;
+    align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+    transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .item:hover{border-left-color:var(--gold);box-shadow:0 3px 12px rgba(22,36,71,.12);transform:translateY(-1px);}
+  .item .meta{display:flex;flex-direction:column;gap:4px;}
+  .item .date{font-size:.72rem;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;}
+  .item .title{font-size:1.15rem;font-weight:700;}
+  .badge{
+    background:var(--navy);color:var(--gold);font-size:.68rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:2px;white-space:nowrap;
+  }
+  .arrow{color:var(--crimson);font-size:1.4rem;flex-shrink:0;font-family:Georgia,serif;}
+  .empty-note{color:var(--sub);font-size:.9rem;margin-top:24px;font-style:italic;}
+
+  footer.site-footer{
+    max-width:760px;margin:0 auto;padding:22px 16px 44px;text-align:center;
+    font-size:.78rem;color:var(--sub);border-top:1px solid var(--line);margin-top:10px;
+  }
+  footer.site-footer a{color:var(--crimson);text-decoration:none;font-weight:700;}
+  footer.site-footer a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <div class="crest">&Sigma;</div>
+    <p class="kicker">Weekly Mathematics Program</p>
     <h1>Aiden's Maths Assignments</h1>
-    <p>Weekly interactive practice — pick the latest one below.</p>
+    <p class="tagline">Interactive practice, reviewed each week. Open the latest assignment below.</p>
   </div>
 </header>
 <main class="wrap">
+  <p class="section-label">Assignments</p>
   <div class="list">
     <!-- NEW WEEKS: copy the block below, update the href, date and title, and keep newest at the top -->
     <a class="item" href="2026-12-09-equivalent-expressions/">
@@ -47,5 +93,8 @@
     </a>
   </div>
 </main>
+<footer class="site-footer">
+  Built by <a href="https://melvinkhakabo-portfolio.vercel.app/" target="_blank" rel="noopener">Melvin Khakabo</a>
+</footer>
 </body>
 </html>

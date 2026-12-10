@@ -3,43 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Equivalent Expressions — Interactive Lesson</title>
-<meta name="claude:search" content="Interactive math lesson on equivalent expressions for a 7th-grade tutoring session. Includes a click-to-match matching activity, a sort-into-yes/no activity, inline check questions with instant feedback, and a 5-question review quiz with a score. Styled like a worksheet/slide hybrid in warm, friendly colors. Also called: equivalent expressions activity, distributive property practice, combining like terms lesson.">
+<title>Equivalent Expressions: Interactive Lesson</title>
 <style>
   :root{
-    --bg:#faf7f2; --card:#ffffff; --ink:#2d2a26; --sub:#6b645a;
-    --accent:#6b5ce7; --accent-ink:#ffffff;
+    --navy:#162447; --crimson:#9b1c31; --gold:#c9a227;
+    --bg:#faf6ec; --card:#ffffff; --ink:#20201c; --sub:#6a6558;
+    --line:#e3dcc8;
     --good:#2f9e5b; --good-bg:#e7f6ec;
     --bad:#d6472b; --bad-bg:#fcebe8;
-    --line:#e7e1d8; --purple:#8a4fd1; --purple-bg:#f3ecfc;
+    --gold-bg:#f6eece;
   }
   *{box-sizing:border-box;}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55;}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  footer.site-footer{max-width:860px;margin:10px auto 0;padding:22px 16px 44px;text-align:center;font-size:.78rem;color:var(--sub);border-top:1px solid var(--line);}
+  footer.site-footer a{color:var(--crimson);text-decoration:none;font-weight:700;}
+  footer.site-footer a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <style>
-  header{background:linear-gradient(135deg,#6b5ce7,#8a4fd1);color:#fff;padding:28px 20px 34px;}
-  .wrap{max-width:860px;margin:0 auto;padding:0 16px;}
-  header h1{margin:0 0 6px;font-size:1.7rem;}
-  header p.tag{margin:0 0 16px;opacity:.9;font-size:.95rem;}
+  header{position:relative;background:var(--navy);color:#fff;padding:36px 20px 30px;overflow:hidden;border-bottom:5px solid var(--gold);}
+  header::before{
+    content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48dGV4dCB4PSI2IiB5PSIzNCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IndoaXRlIj7OozwvdGV4dD48dGV4dCB4PSI4OCIgeT0iNzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSI+z4A8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjEyMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IndoaXRlIj7iiKs8L3RleHQ+PHRleHQgeD0iMTA0IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSI+eMKyPC90ZXh0Pjwvc3ZnPg==");
+    background-repeat:repeat;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px;position:relative;}
+  .crest{
+    width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+    font-size:1.2rem;color:var(--gold);font-weight:700;
+  }
+  header h1{margin:0 0 4px;font-size:1.8rem;font-weight:700;}
+  header p.tag{margin:0 0 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;}
   .agenda{display:flex;flex-wrap:wrap;gap:10px;}
-  .agenda span{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:.82rem;white-space:nowrap;}
-  .obj-box{background:rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.9rem;}
+  .agenda span{background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.35);border-radius:3px;padding:6px 14px;font-size:.8rem;white-space:nowrap;}
+  .obj-box{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);border-radius:4px;padding:14px 16px;margin-top:18px;font-size:.9rem;}
   .obj-box ul{margin:6px 0 0;padding-left:20px;}
 </style>
 <header>
   <div class="wrap">
+    <div class="crest">&Sigma;</div>
+    <p class="tag">Common Core 7.EE.A.1 &middot; Aiden's Maths Session</p>
     <h1>Equivalent Expressions</h1>
-    <p class="tag">Common Core 7.EE.A.1 &middot; Aiden's Maths session</p>
-    <div class="agenda">
-      <span>Intro — 5 min</span>
-      <span>Activity 1: Matching Expressions — 20 min</span>
-      <span>Activity 2: Are You Equivalent? — 20 min</span>
-      <span>Review Questions — 5 min</span>
+    <div class="agenda" style="margin-top:16px;">
+      <span>Intro (5 min)</span>
+      <span>Activity 1: Matching Expressions (20 min)</span>
+      <span>Activity 2: Are You Equivalent? (20 min)</span>
+      <span>Review Questions (5 min)</span>
     </div>
     <div class="obj-box">
       Learning objectives
@@ -56,33 +70,33 @@
 <!-- TEACHER NOTES TOGGLE (global) -->
 <style>
   .teacher-bar{max-width:860px;margin:16px auto 0;padding:0 16px;display:flex;justify-content:flex-end;}
-  .teacher-btn{background:var(--purple-bg);color:var(--purple);border:1px solid #e3d2fb;border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer;}
-  .teacher-btn:hover{background:#ecdcfb;}
+  .teacher-btn{background:var(--gold-bg);color:var(--crimson);border:1px solid #e5d49a;border-radius:3px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;}
+  .teacher-btn:hover{background:#efe0ad;}
   body.teacher-on .teacher-only{display:block !important;}
 </style>
 <div class="teacher-bar">
   <button class="teacher-btn" id="teacherToggle" type="button">Show teacher notes</button>
 </div>
 
-<main class="wrap" style="padding-bottom:60px;">
+<main class="wrap" style="padding-bottom:40px;">
 
   <!-- INTRO -->
   <style>
     section{margin-top:28px;}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;}
     h2{font-size:1.2rem;margin:0 0 10px;}
-    .step-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;margin-right:8px;}
-    .teacher-only{display:none;background:var(--purple-bg);border:1px dashed #c9a8f0;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.88rem;color:#4a2b7a;}
-    .teacher-only b{color:#6b2fb5;}
+    .step-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--crimson);color:#fff;font-size:.8rem;font-weight:700;margin-right:8px;}
+    .teacher-only{display:none;background:var(--gold-bg);border:1px dashed #c9a227;border-radius:4px;padding:12px 14px;margin-top:14px;font-size:.88rem;color:#3d3315;}
+    .teacher-only b{color:var(--crimson);}
   </style>
   <section class="card">
     <h2><span class="step-badge">1</span>In this lesson</h2>
     <p>Two expressions are <b>equivalent</b> if they simplify to the same third expression, or if one can be rewritten to look exactly like the other. You can check this two ways:</p>
     <ul>
       <li>Simplify both expressions (distribute, combine like terms) and compare.</li>
-      <li>Substitute the <i>same</i> value in for the variable in both expressions — if the results match, they're equivalent.</li>
+      <li>Substitute the <i>same</i> value in for the variable in both expressions; if the results match, they're equivalent.</li>
     </ul>
-    <p>Today we'll practice spotting equivalent expressions, then use the distributive property (and its reverse — factoring) to prove it.</p>
+    <p>Today we'll practice spotting equivalent expressions, then use the distributive property (and its reverse, factoring) to prove it.</p>
     <div class="teacher-only"><b>Teacher note:</b> This follows Combining Like Terms and Rewriting Expressions Using the Distributive Property. Keep reinforcing "undo-ing" the distributive property (finding the GCF and factoring) alongside forward distribution.</div>
   </section>
 
@@ -91,16 +105,16 @@
     .match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:14px;}
     @media (max-width:640px){.match-wrap{grid-template-columns:1fr;}}
     .col h3{font-size:.95rem;color:var(--sub);margin:0 0 10px;text-transform:uppercase;letter-spacing:.03em;}
-    .matchbtn{display:block;width:100%;border:2px solid var(--accent);border-radius:10px;padding:13px 14px;margin-bottom:10px;min-height:48px;font-size:1.05rem;text-align:center;background:#fff;color:var(--accent);font-weight:600;cursor:pointer;transition:.15s;}
-    .matchbtn:hover:not(:disabled){background:var(--accent);color:#fff;}
-    .matchbtn.selected{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #d9d3fb;}
+    .matchbtn{display:block;width:100%;border:2px solid var(--crimson);border-radius:4px;padding:13px 14px;margin-bottom:10px;min-height:48px;font-size:1.05rem;text-align:center;background:#fff;color:var(--crimson);font-weight:600;cursor:pointer;transition:.15s;}
+    .matchbtn:hover:not(:disabled){background:var(--crimson);color:#fff;}
+    .matchbtn.selected{background:var(--crimson);color:#fff;box-shadow:0 0 0 3px #f0d7dc;}
     .matchbtn.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default;}
     .matchbtn.incorrect{animation:shake .3s;}
     .matchbtn:disabled{cursor:default;}
     .matchbtn.done-example{background:var(--good-bg);border-color:var(--good);color:var(--good);cursor:default;}
     @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
     .progress-line{font-size:.85rem;color:var(--sub);margin-top:12px;}
-    .reset-link{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0;margin-left:10px;}
+    .reset-link{background:none;border:none;color:var(--crimson);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0;margin-left:10px;}
   </style>
   <section class="card">
     <h2><span class="step-badge">2</span>Activity 1: Matching Expressions</h2>
@@ -126,18 +140,18 @@
       </div>
     </div>
     <div class="progress-line" id="matchProgress">0 of 5 matched<button class="reset-link" id="resetMatch">reset</button></div>
-    <div class="teacher-only"><b>Teacher note:</b> &minus;24x &minus; 36 is the "find the GCF" one — GCF(24,36)=12, and both terms are negative, so it factors to &minus;12(2x + 3). If Aiden factors out 12 instead of &minus;12 (getting 12(&minus;2x &minus; 3)), that's also equivalent — point out there can be more than one correct-looking factored form, but it must distribute back to the original.</div>
+    <div class="teacher-only"><b>Teacher note:</b> &minus;24x &minus; 36 is the "find the GCF" one: GCF(24,36)=12, and both terms are negative, so it factors to &minus;12(2x + 3). If Aiden factors out 12 instead of &minus;12 (getting 12(&minus;2x &minus; 3)), that's also equivalent; point out there can be more than one correct-looking factored form, but it must distribute back to the original.</div>
   </section>
 
   <!-- INLINE QUESTIONS AFTER ACTIVITY 1 -->
   <style>
     .q{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);}
     .q p.prompt{font-weight:600;margin:0 0 10px;}
-    .opt{display:block;width:100%;text-align:left;background:#fcfbf9;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;color:var(--ink);}
-    .opt:hover{border-color:var(--accent);}
+    .opt{display:block;width:100%;text-align:left;background:#fcfbf7;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;color:var(--ink);font-family:inherit;}
+    .opt:hover{border-color:var(--crimson);}
     .opt.correct{background:var(--good-bg);border-color:var(--good);}
     .opt.incorrect{background:var(--bad-bg);border-color:var(--bad);}
-    .feedback{font-size:.88rem;margin-top:8px;padding:10px 12px;border-radius:8px;display:none;}
+    .feedback{font-size:.88rem;margin-top:8px;padding:10px 12px;border-radius:4px;display:none;}
     .feedback.show{display:block;}
     .feedback.good{background:var(--good-bg);color:#1f6b3d;}
     .feedback.bad{background:var(--bad-bg);color:#9c3320;}
@@ -163,10 +177,10 @@
 
     <div class="q" data-q="q3">
       <p class="prompt">Q3. For the expression 5(x + 4) &minus; 3x, is distributing the 5 the very first step in the order of operations?</p>
-      <button class="opt" data-correct="true">Yes — because the distributive property involves the grouping symbols, which come first.</button>
-      <button class="opt" data-correct="false">No — addition always comes before multiplication.</button>
-      <button class="opt" data-correct="false">No — subtraction must happen before any distribution.</button>
-      <button class="opt" data-correct="false">Yes — but only because 5 is a whole number.</button>
+      <button class="opt" data-correct="true">Yes, because the distributive property involves the grouping symbols, which come first.</button>
+      <button class="opt" data-correct="false">No, addition always comes before multiplication.</button>
+      <button class="opt" data-correct="false">No, subtraction must happen before any distribution.</button>
+      <button class="opt" data-correct="false">Yes, but only because 5 is a whole number.</button>
       <div class="feedback"></div>
     </div>
 
@@ -178,17 +192,17 @@
       <button class="opt" data-correct="false">&minus;8x &minus; 3</button>
       <div class="feedback"></div>
     </div>
-    <div class="teacher-only"><b>Teacher note:</b> Q4 is the classic sign slip. If Aiden picks &minus;8x &minus; 6, he multiplied &minus;2 &times; &minus;3 and got a negative — remind him a negative times a negative is positive. Have him rewrite &minus;2(4x &minus; 3) as &minus;2(4x + (&minus;3)) if that helps him keep signs straight (ties to MP5 / rewriting subtraction as addition of the opposite).</div>
+    <div class="teacher-only"><b>Teacher note:</b> Q4 is the classic sign slip. If Aiden picks &minus;8x &minus; 6, he multiplied &minus;2 &times; &minus;3 and got a negative; remind him a negative times a negative is positive. Have him rewrite &minus;2(4x &minus; 3) as &minus;2(4x + (&minus;3)) if that helps him keep signs straight (ties to MP5 / rewriting subtraction as addition of the opposite).</div>
   </section>
 
   <!-- ACTIVITY 2: ARE YOU EQUIVALENT -->
   <style>
-    .target-box{background:var(--purple-bg);border:1px solid #e3d2fb;border-radius:12px;padding:14px 16px;font-size:1.1rem;text-align:center;font-weight:600;color:#4a2b7a;margin:14px 0;}
+    .target-box{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:14px 16px;font-size:1.1rem;text-align:center;font-weight:700;color:var(--navy);margin:14px 0;}
     .sort-wrap{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px;}
-    .card-item{background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .card-item{background:#fff;border:2px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
     .card-item .expr{font-size:1.02rem;}
     .card-item .btns{display:flex;gap:8px;flex-shrink:0;}
-    .mini-btn{border:1px solid var(--line);background:#fcfbf9;border-radius:8px;padding:6px 12px;font-size:.82rem;cursor:pointer;font-weight:600;}
+    .mini-btn{border:1px solid var(--line);background:#fcfbf7;border-radius:4px;padding:6px 12px;font-size:.82rem;cursor:pointer;font-weight:600;font-family:inherit;}
     .mini-btn.yes-btn:hover{background:var(--good-bg);border-color:var(--good);color:#1f6b3d;}
     .mini-btn.no-btn:hover{background:var(--bad-bg);border-color:var(--bad);color:#9c3320;}
     .card-item.answered-yes{border-color:var(--good);background:var(--good-bg);}
@@ -252,9 +266,9 @@
 
     <div class="q" data-q="q7">
       <p class="prompt">Q7. Could you use a negative integer or a fraction to substitute into two expressions to check if they're equivalent?</p>
-      <button class="opt" data-correct="true">Yes — you can use almost any value, including negatives and fractions, though whole numbers like 1 or 2 are usually easiest to work with.</button>
+      <button class="opt" data-correct="true">Yes, you can use almost any value, including negatives and fractions, though whole numbers like 1 or 2 are usually easiest to work with.</button>
       <button class="opt" data-correct="false">You can use negative integers, but never fractions.</button>
-      <button class="opt" data-correct="false">You cannot use either — only positive whole numbers work.</button>
+      <button class="opt" data-correct="false">You cannot use either; only positive whole numbers work.</button>
       <button class="opt" data-correct="false">You can use fractions, but only if they're positive.</button>
       <div class="feedback"></div>
     </div>
@@ -262,9 +276,9 @@
     <div class="q" data-q="q8">
       <p class="prompt">Q8. Aiden wants to use x = 0 to check whether 3x + 6 and 2x + 6 are equivalent. Is that a good idea?</p>
       <button class="opt" data-correct="false">Yes, any number works equally well.</button>
-      <button class="opt" data-correct="true">No — plugging in 0 makes both expressions equal 6, which would wrongly suggest they're equivalent (they're not).</button>
+      <button class="opt" data-correct="true">No, plugging in 0 makes both expressions equal 6, which would wrongly suggest they're equivalent (they're not).</button>
       <button class="opt" data-correct="false">Yes, because 0 always reveals non-equivalence.</button>
-      <button class="opt" data-correct="false">No — zero can never be substituted into any algebraic expression.</button>
+      <button class="opt" data-correct="false">No, zero can never be substituted into any algebraic expression.</button>
       <div class="feedback"></div>
     </div>
     <div class="teacher-only"><b>Teacher note:</b> This is the key conceptual trap: substituting 0 can make two genuinely different expressions look equal, because multiplying any coefficient by 0 gives 0. Encourage checking with at least one non-zero value (1 or 2 are easiest), and ideally two different values if there's any doubt.</div>
@@ -272,7 +286,7 @@
 
   <!-- REVIEW QUIZ -->
   <style>
-    .score-banner{background:var(--purple-bg);border-radius:12px;padding:14px 18px;font-weight:700;color:#4a2b7a;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+    .score-banner{background:var(--gold-bg);border-radius:4px;padding:14px 18px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
   </style>
   <section class="card">
     <h2><span class="step-badge">4</span>Review Questions</h2>
@@ -307,9 +321,9 @@
 
     <div class="q" data-q="r4">
       <p class="prompt">4. Are 2(3x + 1) &minus; x and 5x + 2 equivalent? Check by substituting x = 3.</p>
-      <button class="opt" data-correct="true">Yes — both equal 17 when x = 3.</button>
-      <button class="opt" data-correct="false">No — they give different values when x = 3.</button>
-      <button class="opt" data-correct="false">Yes — both equal 14 when x = 3.</button>
+      <button class="opt" data-correct="true">Yes, both equal 17 when x = 3.</button>
+      <button class="opt" data-correct="false">No, they give different values when x = 3.</button>
+      <button class="opt" data-correct="false">Yes, both equal 14 when x = 3.</button>
       <button class="opt" data-correct="false">Can't tell without simplifying both first.</button>
       <div class="feedback"></div>
     </div>
@@ -325,6 +339,10 @@
   </section>
 
 </main>
+
+<footer class="site-footer">
+  Built by <a href="https://melvinkhakabo-portfolio.vercel.app/" target="_blank" rel="noopener">Melvin Khakabo</a>
+</footer>
 
 <script>
 (function(){
@@ -407,7 +425,7 @@
           if(o.getAttribute('data-correct') === 'true') o.classList.add('correct');
         });
         if(!correct) opt.classList.add('incorrect');
-        fb.textContent = correct ? 'Correct!' : 'Not quite — the correct answer is highlighted above.';
+        fb.textContent = correct ? 'Correct!' : 'Not quite. The correct answer is highlighted above.';
         fb.classList.add('show', correct ? 'good' : 'bad');
         updateScore();
       });
@@ -458,7 +476,7 @@
             if(o.getAttribute('data-correct') === 'true') o.classList.add('correct');
           });
           if(!correct) opt.classList.add('incorrect');
-          fb.textContent = correct ? 'Correct!' : 'Not quite — the correct answer is highlighted above.';
+          fb.textContent = correct ? 'Correct!' : 'Not quite. The correct answer is highlighted above.';
           fb.classList.add('show', correct ? 'good' : 'bad');
           updateScore();
         });
