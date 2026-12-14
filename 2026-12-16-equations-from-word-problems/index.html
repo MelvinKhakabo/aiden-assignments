@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating Equations from Word Problems: Interactive Lesson</title>
+<style>
+  :root{
+    --navy:#162447; --crimson:#9b1c31; --gold:#c9a227;
+    --bg:#faf6ec; --card:#ffffff; --ink:#20201c; --sub:#6a6558;
+    --line:#e3dcc8;
+    --good:#2f9e5b; --good-bg:#e7f6ec;
+    --bad:#d6472b; --bad-bg:#fcebe8;
+    --gold-bg:#f6eece;
+    --tag-add:#9b1c31; --tag-add-bg:#f6e4e7;
+    --tag-sub:#162447; --tag-sub-bg:#e6e9f0;
+    --tag-mul:#8a6d1b; --tag-mul-bg:#f3ecd4;
+    --tag-div:#5b3a8a; --tag-div-bg:#ece5f5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  footer.site-footer{max-width:860px;margin:10px auto 0;padding:22px 16px 44px;text-align:center;font-size:.78rem;color:var(--sub);border-top:1px solid var(--line);}
+  footer.site-footer a{color:var(--crimson);text-decoration:none;font-weight:700;}
+  footer.site-footer a:hover{text-decoration:underline;}
+  .expr{font-style:italic;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+  header{position:relative;background:var(--navy);color:#fff;padding:36px 20px 30px;overflow:hidden;border-bottom:5px solid var(--gold);}
+  header::before{
+    content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48dGV4dCB4PSI2IiB5PSIzNCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IndoaXRlIj7OozwvdGV4dD48dGV4dCB4PSI4OCIgeT0iNzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSI+z4A8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjEyMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IndoaXRlIj7iiKs8L3RleHQ+PHRleHQgeD0iMTA0IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSI+eMKyPC90ZXh0Pjwvc3ZnPg==");
+    background-repeat:repeat;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px;position:relative;}
+  .crest{
+    width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+    font-size:1.2rem;color:var(--gold);font-weight:700;
+  }
+  header h1{margin:0 0 4px;font-size:1.8rem;font-weight:700;}
+  header p.tag{margin:0 0 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .agenda{display:flex;flex-wrap:wrap;gap:10px;}
+  .agenda span{background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.35);border-radius:3px;padding:6px 14px;font-size:.8rem;white-space:nowrap;}
+  .obj-box{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);border-radius:4px;padding:14px 16px;margin-top:18px;font-size:.9rem;}
+  .obj-box ul{margin:6px 0 0;padding-left:20px;}
+</style>
+<header>
+  <div class="wrap">
+    <div class="crest">&Sigma;</div>
+    <p class="tag">Common Core 7.EE.B.4 &middot; Aiden's Maths Session</p>
+    <h1>Creating Equations from Word Problems</h1>
+    <div class="agenda" style="margin-top:16px;">
+      <span>Warm-Up: Operator Vocabulary (10 min)</span>
+      <span>Problem 1: Four Consecutive Odd Numbers (20 min)</span>
+      <span>Problem 2: Coach Jordan's Age (20 min)</span>
+      <span>Review Questions (10 min)</span>
+    </div>
+    <div class="obj-box">
+      Learning objectives
+      <ul>
+        <li>Translate word phrases into mathematical operations</li>
+        <li>Write two equivalent expressions from the clues in a word problem</li>
+        <li>Set those expressions equal to each other to form an equation</li>
+        <li>Find the solution by substituting values (guess-and-check), since formal equation-solving comes later</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- TEACHER NOTES TOGGLE (global) -->
+<style>
+  .teacher-bar{max-width:860px;margin:16px auto 0;padding:0 16px;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;}
+  .teacher-btn{background:var(--gold-bg);color:var(--crimson);border:1px solid #e5d49a;border-radius:3px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;}
+  .teacher-btn:hover:not(:disabled){background:#efe0ad;}
+  .teacher-btn:disabled{opacity:.6;cursor:default;}
+  .teacher-notice{flex:1;background:var(--gold-bg);border:1px solid #e5d49a;border-left:4px solid var(--crimson);border-radius:3px;padding:9px 14px;font-size:.85rem;color:#3d3315;}
+  .teacher-notice b{color:var(--crimson);}
+  body.teacher-on.answers-revealed .teacher-only{display:block !important;}
+</style>
+<div class="teacher-bar">
+  <div class="teacher-notice" id="teacherNotice"><b>Heads up:</b> the correct answers will show after you hit <b>Submit Results</b> at the bottom of the page. After that, you can open the teacher notes here to see how each question should be worked out.</div>
+  <button class="teacher-btn" id="teacherToggle" type="button" disabled hidden>Show teacher notes</button>
+</div>
+
+<main class="wrap" style="padding-bottom:40px;">
+
+  <!-- INTRO -->
+  <style>
+    section{margin-top:28px;}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;}
+    h2{font-size:1.2rem;margin:0 0 10px;}
+    .step-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--crimson);color:#fff;font-size:.8rem;font-weight:700;margin-right:8px;}
+    .teacher-only{display:none;background:var(--gold-bg);border:1px dashed #c9a227;border-radius:4px;padding:12px 14px;margin-top:14px;font-size:.88rem;color:#3d3315;}
+    .teacher-only b{color:var(--crimson);}
+    .reset-link{background:none;border:none;color:var(--crimson);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0;margin-left:10px;}
+    .progress-line{font-size:.85rem;color:var(--sub);margin-top:12px;}
+  </style>
+  <section class="card">
+    <h2><span class="step-badge">1</span>In this lesson</h2>
+    <p>Last time, you learned how to tell whether two expressions are <b>equivalent</b>. Today you'll go one step further: turning a word problem into <i>two</i> equivalent expressions, and setting them equal to each other to form an <b>equation</b>.</p>
+    <p>You don't know the formal rules for solving an equation yet &mdash; that's coming soon. For now, once you've built the equation, you'll find the solution by substituting in values until both sides match (guess-and-check).</p>
+    <div class="teacher-only"><b>Teacher note:</b> This builds directly on last week's Equivalent Expressions session, moving toward 7.EE.B.4 (writing and solving equations). Keep reinforcing that the <i>equation</i> is just two equivalent expressions set equal &mdash; the new idea here is finding the one value of x that makes that true.</div>
+  </section>
+
+  <!-- WARM-UP: OPERATOR VOCABULARY -->
+  <style>
+    .tagbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+    .tagbtn{border-radius:4px;padding:9px 18px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;background:#fff;}
+    .tagbtn[data-cat="add"]{border:2px solid var(--tag-add);color:var(--tag-add);}
+    .tagbtn[data-cat="sub"]{border:2px solid var(--tag-sub);color:var(--tag-sub);}
+    .tagbtn[data-cat="mul"]{border:2px solid var(--tag-mul);color:var(--tag-mul);}
+    .tagbtn[data-cat="div"]{border:2px solid var(--tag-div);color:var(--tag-div);}
+    .tagbtn.armed[data-cat="add"]{background:var(--tag-add);color:#fff;}
+    .tagbtn.armed[data-cat="sub"]{background:var(--tag-sub);color:#fff;}
+    .tagbtn.armed[data-cat="mul"]{background:var(--tag-mul);color:#fff;}
+    .tagbtn.armed[data-cat="div"]{background:var(--tag-div);color:#fff;}
+    .check-btn{background:var(--navy);color:#fff;border:none;border-radius:4px;padding:9px 20px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    .check-btn:hover{background:#0e1933;}
+    .word-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+    @media (max-width:640px){.word-grid{grid-template-columns:repeat(2,1fr);}}
+    .wordtile{border:2px solid var(--line);border-radius:4px;padding:14px 8px;text-align:center;font-size:.95rem;font-family:inherit;background:#fcfbf7;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:center;width:100%;}
+    .wordtile:disabled{cursor:default;}
+    .wordtile.tag-add{border-color:var(--tag-add);background:var(--tag-add-bg);color:var(--tag-add);}
+    .wordtile.tag-sub{border-color:var(--tag-sub);background:var(--tag-sub-bg);color:var(--tag-sub);}
+    .wordtile.tag-mul{border-color:var(--tag-mul);background:var(--tag-mul-bg);color:var(--tag-mul);}
+    .wordtile.tag-div{border-color:var(--tag-div);background:var(--tag-div-bg);color:var(--tag-div);}
+    .wordtile.right{box-shadow:0 0 0 3px var(--good);}
+    .wordtile.wrong{box-shadow:0 0 0 3px var(--bad);}
+    .wordtile.untagged-missed{border-style:dashed;box-shadow:0 0 0 2px var(--bad);}
+  </style>
+  <section class="card">
+    <h2><span class="step-badge">2</span>Warm-Up: Operator Vocabulary</h2>
+    <p>Word problems hide the four basic operations behind everyday language. Click an operator below, then click every word that means that operation. Press <b>Check</b> when you're done.</p>
+    <div class="tagbar" id="tagBar">
+      <button class="tagbtn" data-cat="add" type="button">Add</button>
+      <button class="tagbtn" data-cat="sub" type="button">Subtract</button>
+      <button class="tagbtn" data-cat="mul" type="button">Multiply</button>
+      <button class="tagbtn" data-cat="div" type="button">Divide</button>
+    </div>
+    <button class="check-btn" id="vocabCheckBtn" type="button">Check</button>
+    <div class="word-grid" id="wordGrid">
+      <button type="button" class="wordtile" data-correct="mul">Product</button>
+      <button type="button" class="wordtile" data-correct="div">Split between</button>
+      <button type="button" class="wordtile" data-correct="add">Increased by</button>
+      <button type="button" class="wordtile" data-correct="sub">Less than</button>
+      <button type="button" class="wordtile" data-correct="div">Half of</button>
+      <button type="button" class="wordtile" data-correct="add">Sum</button>
+      <button type="button" class="wordtile" data-correct="mul">Twice</button>
+      <button type="button" class="wordtile" data-correct="sub">Decreased by</button>
+      <button type="button" class="wordtile" data-correct="add">Plus</button>
+      <button type="button" class="wordtile" data-correct="div">Quotient</button>
+      <button type="button" class="wordtile" data-correct="mul">Times</button>
+      <button type="button" class="wordtile" data-correct="sub">Difference</button>
+    </div>
+    <div class="progress-line" id="vocabProgress">Not checked yet<button class="reset-link" id="vocabReset">reset</button></div>
+    <div class="teacher-only"><b>Teacher note:</b> If Aiden mistags "Half of" or "Split between" as Multiply, remind him that "of" after a fraction (half, third, quotient) signals division, while "of" after a whole number (e.g. "three of") usually signals multiplication &mdash; context matters, which is exactly why the two word problems below are worth working through carefully.</div>
+  </section>
+
+  <!-- MINI-QUIZ SHARED STYLES -->
+  <style>
+    .miniquiz-box{background:var(--navy);color:#fff;border-radius:6px;padding:20px 22px;margin-top:16px;}
+    .mq-progress{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;}
+    .mq-prompt{font-size:1.02rem;font-weight:600;margin:0 0 6px;}
+    .mq-subprompt{font-size:.82rem;color:#c9cfe0;margin:0 0 14px;}
+    .mq-opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:11px 14px;margin-bottom:9px;cursor:pointer;font-size:.95rem;color:#fff;font-family:inherit;}
+    .mq-opt:hover:not(:disabled){border-color:var(--gold);}
+    .mq-opt:disabled{cursor:default;}
+    .mq-opt .mq-letter{display:inline-block;width:20px;font-weight:700;color:var(--gold);}
+    .mq-opt.mq-selected{border-color:var(--gold);background:rgba(201,162,39,.18);}
+    .mq-opt.mq-correct{background:var(--good-bg);border-color:var(--good);color:#1f6b3d;}
+    .mq-opt.mq-incorrect{background:var(--bad-bg);border-color:var(--bad);color:#9c3320;}
+    .mq-opt.mq-shake{animation:mqshake .3s;}
+    @keyframes mqshake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+    .mq-explain{font-size:.85rem;margin:-4px 0 9px 20px;padding:8px 10px;border-radius:4px;}
+    .mq-explain.good{background:rgba(47,158,91,.15);color:#bdeccf;}
+    .mq-explain.bad{background:rgba(214,71,43,.15);color:#f3c6ba;}
+    .mq-controls{display:flex;align-items:center;gap:14px;margin-top:14px;}
+    .mq-btn{background:var(--crimson);color:#fff;border:none;border-radius:4px;padding:9px 20px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    .mq-btn:hover:not(:disabled){background:#7d1627;}
+    .mq-btn:disabled{opacity:.4;cursor:default;}
+    .mq-nav{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;}
+    .mq-nav:disabled{opacity:.25;cursor:default;}
+    .mq-solution-link{background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:.85rem;font-family:inherit;padding:0;margin-top:10px;}
+    .mq-success{text-align:center;padding:10px 0 4px;}
+    .mq-success .mq-check-icon{font-size:2.2rem;color:var(--good);display:block;margin-bottom:8px;}
+    .mq-success p{margin:4px 0 16px;font-size:1rem;}
+    .mq-success-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .mq-btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:9px 18px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    .mq-modal-backdrop{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
+    .mq-modal-backdrop.show{display:flex;}
+    .mq-modal{background:#fff;color:var(--ink);border-radius:6px;padding:20px 22px;max-width:420px;}
+    .mq-modal h4{margin:0 0 10px;color:var(--navy);}
+    .mq-modal-close{background:none;border:none;color:var(--crimson);text-decoration:underline;cursor:pointer;font-size:.85rem;font-family:inherit;padding:0;margin-top:12px;}
+
+    /* equation builder */
+    .eqb-line{font-size:1.02rem;margin:10px 0;line-height:2;}
+    .eqb-line select{font-family:inherit;font-size:.95rem;padding:4px 8px;border:2px solid var(--line);border-radius:4px;background:#fff;margin:0 2px;}
+    .eqb-line select.good{border-color:var(--good);background:var(--good-bg);}
+    .eqb-line select.bad{border-color:var(--bad);background:var(--bad-bg);}
+    .eqb-wrap{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:16px 18px;margin-top:14px;}
+    .eqb-result{font-size:.85rem;margin-top:10px;color:var(--sub);}
+    .problem-box{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:14px 16px;font-size:1.02rem;margin:14px 0;}
+  </style>
+  <div class="mq-modal-backdrop" id="mqModalBackdrop">
+    <div class="mq-modal">
+      <h4>Solution</h4>
+      <p id="mqModalText"></p>
+      <button class="mq-modal-close" id="mqModalClose" type="button">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- WORD PROBLEM 1 -->
+  <section class="card">
+    <h2><span class="step-badge">3</span>Problem 1: Four Consecutive Odd Numbers</h2>
+    <div class="problem-box">Four consecutive odd numbers add up to 3 times the largest number, plus five. What are the four numbers?</div>
+    <p>Let <span class="expr">x</span> be the smallest of the four consecutive odd numbers. Use the dropdowns to build both expressions, then set them equal.</p>
+    <div class="eqb-wrap" id="eqb1">
+      <div class="eqb-line">The four numbers are: <span class="expr">x</span>, <span class="expr">x</span> + <select data-answer="2"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option></select>, <span class="expr">x</span> + <select data-answer="4"><option value="">?</option><option>2</option><option>4</option><option>6</option><option>8</option></select>, <span class="expr">x</span> + <select data-answer="6"><option value="">?</option><option>4</option><option>6</option><option>8</option><option>10</option></select></div>
+      <div class="eqb-line">So their sum is: 4<span class="expr">x</span> + <select data-answer="12"><option value="">?</option><option>6</option><option>10</option><option>12</option><option>14</option></select></div>
+      <div class="eqb-line">3 times the largest, plus five, is: 3(<span class="expr">x</span> + <select data-answer="6"><option value="">?</option><option>2</option><option>4</option><option>6</option><option>8</option></select>) + <select data-answer="5"><option value="">?</option><option>3</option><option>5</option><option>7</option></select></div>
+      <div class="eqb-line">Which simplifies to: 3<span class="expr">x</span> + <select data-answer="23"><option value="">?</option><option>18</option><option>21</option><option>23</option><option>25</option></select></div>
+      <div class="eqb-line">Setting them equal: 4<span class="expr">x</span> + 12 = 3<span class="expr">x</span> + <select data-answer="23"><option value="">?</option><option>18</option><option>21</option><option>23</option><option>25</option></select></div>
+      <button class="check-btn" data-eqb-check="eqb1" type="button">Check</button>
+      <div class="eqb-result" data-eqb-result="eqb1">Not checked yet</div>
+    </div>
+
+    <div class="miniquiz-box" id="quiz1"></div>
+
+    <div class="teacher-only"><b>Teacher note:</b> Substituting x = 11 into both expressions confirms 4(11)+12 = 56 and 3(11)+23 = 56, so the numbers are 11, 13, 15, 17. If Aiden lands on x = 11 but then forgets the question asked for the <i>numbers</i>, not just x, prompt him to list all four.</div>
+  </section>
+
+  <!-- WORD PROBLEM 2 -->
+  <section class="card">
+    <h2><span class="step-badge">4</span>Problem 2: Coach Jordan's Age</h2>
+    <div class="problem-box">Half of Coach Jordan's age four years ago is equal to one-third of her age eight years from now. How old is she now?</div>
+    <p>Let <span class="expr">x</span> be Coach Jordan's current age. Use the dropdowns to build both expressions, then set them equal.</p>
+    <div class="eqb-wrap" id="eqb2">
+      <div class="eqb-line">Four years ago, her age was: <span class="expr">x</span> &minus; <select data-answer="4"><option value="">?</option><option>2</option><option>4</option><option>6</option></select></div>
+      <div class="eqb-line">Half of that is: (<span class="expr">x</span> &minus; 4) / <select data-answer="2"><option value="">?</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="eqb-line">Eight years from now, her age will be: <span class="expr">x</span> + <select data-answer="8"><option value="">?</option><option>4</option><option>8</option><option>9</option></select></div>
+      <div class="eqb-line">One-third of that is: (<span class="expr">x</span> + 8) / <select data-answer="3"><option value="">?</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="eqb-line">Setting them equal: (<span class="expr">x</span> &minus; 4) / 2 = (<span class="expr">x</span> + <select data-answer="8"><option value="">?</option><option>4</option><option>8</option><option>9</option></select>) / <select data-answer="3"><option value="">?</option><option>2</option><option>3</option><option>4</option></select></div>
+      <button class="check-btn" data-eqb-check="eqb2" type="button">Check</button>
+      <div class="eqb-result" data-eqb-result="eqb2">Not checked yet</div>
+    </div>
+
+    <div class="miniquiz-box" id="quiz2"></div>
+
+    <div class="teacher-only"><b>Teacher note:</b> Substituting x = 28 confirms (28&minus;4)/2 = 12 and (28+8)/3 = 12, so Coach Jordan is 28. Watch for Aiden adding or subtracting the 4 and 8 on the wrong sides &mdash; "ago" subtracts, "from now" adds.</div>
+  </section>
+
+  <!-- INLINE QUESTIONS -->
+  <style>
+    .q{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);}
+    .q p.prompt{font-weight:600;margin:0 0 10px;}
+    .opt{display:block;width:100%;text-align:left;background:#fcfbf7;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;color:var(--ink);font-family:inherit;}
+    .opt:hover:not(:disabled){border-color:var(--crimson);}
+    .opt:disabled{cursor:default;}
+    .opt.selected{border:2px solid var(--navy);background:#eef0f6;font-weight:600;}
+    .opt.correct{background:var(--good-bg);border-color:var(--good);}
+    .opt.incorrect{background:var(--bad-bg);border-color:var(--bad);}
+    .feedback{font-size:.88rem;margin-top:8px;padding:10px 12px;border-radius:4px;display:none;}
+    .feedback.show{display:block;}
+    .feedback.good{background:var(--good-bg);color:#1f6b3d;}
+    .feedback.bad{background:var(--bad-bg);color:#9c3320;}
+    .score-banner{background:var(--gold-bg);border-radius:4px;padding:14px 18px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+    .submit-box{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:18px 20px;margin-top:20px;}
+    .submit-box label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--navy);}
+    .submit-box input[type=text]{width:100%;max-width:280px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-family:inherit;font-size:.95rem;margin-bottom:12px;}
+    .submit-btn{background:var(--crimson);color:#fff;border:none;border-radius:4px;padding:10px 22px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    a.submit-btn{text-decoration:none;}
+    .submit-btn:hover{background:#7d1627;}
+    .submit-btn:disabled{opacity:.6;cursor:default;}
+    .submit-msg{margin-top:10px;font-size:.88rem;display:none;}
+    .submit-msg.show{display:block;}
+    .submit-msg.good{color:#1f6b3d;}
+    .submit-msg.bad{color:#9c3320;}
+  </style>
+  <section class="card">
+    <h2><span class="step-badge">5</span>Review Questions</h2>
+    <p>Pick an answer for each question (you can change your mind). When you submit, you'll see which answers were right, and the teacher notes unlock.</p>
+    <div class="score-banner"><span><span id="scoreLabel">Answered:</span> <span id="scoreText">0 / 5</span></span><button class="reset-link" id="resetQuiz" style="margin:0;">reset quiz</button></div>
+
+    <div class="q" data-q="r1">
+      <p class="prompt">1. The smallest of four consecutive odd numbers is <span class="expr">x</span>. What is the largest?</p>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 2</button>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 4</button>
+      <button class="opt" data-correct="true"><span class="expr">x</span> + 6</button>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 8</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-q="r2">
+      <p class="prompt">2. If 4<span class="expr">x</span> + 12 = 3<span class="expr">x</span> + 23, what is <span class="expr">x</span>?</p>
+      <button class="opt" data-correct="false">9</button>
+      <button class="opt" data-correct="true">11</button>
+      <button class="opt" data-correct="false">13</button>
+      <button class="opt" data-correct="false">23</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-q="r3">
+      <p class="prompt">3. If <span class="expr">x</span> is Coach Jordan's current age, which expression means "her age four years ago"?</p>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 4</button>
+      <button class="opt" data-correct="true"><span class="expr">x</span> &minus; 4</button>
+      <button class="opt" data-correct="false">4 &minus; <span class="expr">x</span></button>
+      <button class="opt" data-correct="false">4<span class="expr">x</span></button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-q="r4">
+      <p class="prompt">4. Solve for <span class="expr">x</span>: (<span class="expr">x</span> &minus; 4) / 2 = (<span class="expr">x</span> + 8) / 3</p>
+      <button class="opt" data-correct="false">20</button>
+      <button class="opt" data-correct="false">24</button>
+      <button class="opt" data-correct="true">28</button>
+      <button class="opt" data-correct="false">32</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-q="r5">
+      <p class="prompt">5. Which word or phrase means the same thing as "times 3"?</p>
+      <button class="opt" data-correct="true">Triple</button>
+      <button class="opt" data-correct="false">Split into three</button>
+      <button class="opt" data-correct="false">A third of</button>
+      <button class="opt" data-correct="false">Decreased by three</button>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="submit-box">
+      <label for="studentName">Your name</label>
+      <input type="text" id="studentName" placeholder="e.g. Aiden">
+      <div>
+        <button class="submit-btn" id="submitBtn" type="button">Submit Results</button>
+        <a class="submit-btn" id="finishBtn" href="../thank-you.html" style="display:none;">Finish</a>
+      </div>
+      <div class="submit-msg" id="submitMsg"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Built by <a href="https://melvinkhakabo-portfolio.vercel.app/" target="_blank" rel="noopener">Melvin Khakabo</a>
+</footer>
+
+<script>
+(function(){
+  // Teacher notes toggle
+  var tBtn = document.getElementById('teacherToggle');
+  tBtn.addEventListener('click', function(){
+    if(tBtn.disabled || !document.body.classList.contains('answers-revealed')) return;
+    document.body.classList.toggle('teacher-on');
+    tBtn.textContent = document.body.classList.contains('teacher-on') ? 'Hide teacher notes' : 'Show teacher notes';
+  });
+
+  // ---- Warm-up: operator vocabulary tagging ----
+  var armedCat = null;
+  var tagBar = document.getElementById('tagBar');
+  var wordGrid = document.getElementById('wordGrid');
+  var vocabChecked = false;
+
+  tagBar.querySelectorAll('.tagbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(vocabChecked) return;
+      var cat = btn.getAttribute('data-cat');
+      if(armedCat === cat){
+        armedCat = null;
+        btn.classList.remove('armed');
+      } else {
+        tagBar.querySelectorAll('.tagbtn').forEach(function(b){ b.classList.remove('armed'); });
+        armedCat = cat;
+        btn.classList.add('armed');
+      }
+    });
+  });
+
+  wordGrid.querySelectorAll('.wordtile').forEach(function(tile){
+    tile.addEventListener('click', function(){
+      if(vocabChecked) return;
+      var current = tile.getAttribute('data-tag');
+      tile.classList.remove('tag-add','tag-sub','tag-mul','tag-div');
+      if(!armedCat || current === armedCat){
+        tile.removeAttribute('data-tag');
+        return;
+      }
+      tile.setAttribute('data-tag', armedCat);
+      tile.classList.add('tag-' + armedCat);
+    });
+  });
+
+  document.getElementById('vocabCheckBtn').addEventListener('click', function(){
+    var tiles = wordGrid.querySelectorAll('.wordtile');
+    var correctCount = 0;
+    tiles.forEach(function(tile){
+      var tag = tile.getAttribute('data-tag');
+      var correct = tile.getAttribute('data-correct');
+      tile.classList.remove('right','wrong','untagged-missed');
+      if(!tag){
+        tile.classList.add('untagged-missed');
+      } else if(tag === correct){
+        tile.classList.add('right');
+        correctCount++;
+      } else {
+        tile.classList.add('wrong');
+      }
+    });
+    vocabChecked = true;
+    tiles.forEach(function(tile){ tile.disabled = true; });
+    tagBar.querySelectorAll('.tagbtn').forEach(function(b){ b.disabled = true; });
+    document.getElementById('vocabProgress').firstChild.nodeValue = correctCount + ' of ' + tiles.length + ' correct';
+  });
+
+  document.getElementById('vocabReset').addEventListener('click', function(){
+    vocabChecked = false;
+    armedCat = null;
+    tagBar.querySelectorAll('.tagbtn').forEach(function(b){ b.classList.remove('armed'); b.disabled = false; });
+    wordGrid.querySelectorAll('.wordtile').forEach(function(tile){
+      tile.disabled = false;
+      tile.removeAttribute('data-tag');
+      tile.classList.remove('tag-add','tag-sub','tag-mul','tag-div','right','wrong','untagged-missed');
+    });
+    document.getElementById('vocabProgress').firstChild.nodeValue = 'Not checked yet';
+  });
+
+  // ---- Equation builders (dropdown fill-in, not locked, re-checkable) ----
+  function wireEqBuilder(id){
+    var wrap = document.getElementById(id);
+    var btn = wrap.querySelector('[data-eqb-check="'+id+'"]');
+    var result = wrap.querySelector('[data-eqb-result="'+id+'"]');
+    btn.addEventListener('click', function(){
+      var selects = wrap.querySelectorAll('select');
+      var correct = 0;
+      selects.forEach(function(sel){
+        sel.classList.remove('good','bad');
+        if(sel.value === sel.getAttribute('data-answer')){
+          sel.classList.add('good');
+          correct++;
+        } else {
+          sel.classList.add('bad');
+        }
+      });
+      result.textContent = correct + ' of ' + selects.length + ' correct' + (correct === selects.length ? ' — nicely done!' : ' — adjust the red ones and check again.');
+    });
+  }
+  wireEqBuilder('eqb1');
+  wireEqBuilder('eqb2');
+
+  // ---- Mini-quiz engine (4-step guided mini-assessment, CK-12 style) ----
+  var mqModalBackdrop = document.getElementById('mqModalBackdrop');
+  var mqModalText = document.getElementById('mqModalText');
+  document.getElementById('mqModalClose').addEventListener('click', function(){
+    mqModalBackdrop.classList.remove('show');
+  });
+
+  function MiniQuiz(containerId, steps, successText){
+    var root = document.getElementById(containerId);
+    var step = 0; // 0..steps.length-1, or steps.length = success screen
+    var locked = steps.map(function(){ return false; });
+    var selected = steps.map(function(){ return []; });
+
+    function letter(i){ return String.fromCharCode(97 + i); }
+
+    function completedCount(){
+      var n = 0;
+      for(var i=0;i<locked.length;i++){ if(locked[i]) n++; }
+      return n;
+    }
+
+    function render(){
+      if(step === steps.length){
+        renderSuccess();
+        return;
+      }
+      var s = steps[step];
+      var html = '';
+      html += '<div class="mq-progress">PROGRESS ' + completedCount() + ' / ' + steps.length + '</div>';
+      html += '<p class="mq-prompt">' + (step+1) + '. ' + s.prompt + '</p>';
+      html += '<p class="mq-subprompt">' + (s.type === 'multi' ? 'SELECT ALL THAT APPLY' : '') + '</p>';
+      s.options.forEach(function(opt, i){
+        var cls = 'mq-opt';
+        var isSel = selected[step].indexOf(i) > -1;
+        if(isSel) cls += ' mq-selected';
+        if(locked[step]){
+          if(s.type === 'single'){
+            if(opt.correct) cls += ' mq-correct';
+          } else {
+            if(isSel) cls += opt.correct ? ' mq-correct' : ' mq-incorrect';
+          }
+        }
+        html += '<button type="button" class="' + cls + '" data-idx="' + i + '" ' + (locked[step] ? 'disabled' : '') + '>' +
+                '<span class="mq-letter">' + letter(i) + '</span>' + opt.text + '</button>';
+        if(locked[step] && ((s.type === 'single' && opt.correct) || (s.type === 'multi' && isSel))){
+          html += '<div class="mq-explain ' + (opt.correct ? 'good' : 'bad') + '">' + opt.explain + '</div>';
+        }
+      });
+      html += '<div class="mq-controls">';
+      html += '<button type="button" class="mq-nav" id="mqBack" ' + (step === 0 ? 'disabled' : '') + '>&larr;</button>';
+      if(s.type === 'multi' && !locked[step]){
+        html += '<button type="button" class="mq-btn" id="mqCheckIt" ' + (selected[step].length === 0 ? 'disabled' : '') + '>Check It</button>';
+      } else if(locked[step]){
+        html += '<button type="button" class="mq-btn" id="mqNext">' + (step === steps.length-1 ? 'Submit' : 'Next') + '</button>';
+      }
+      html += '</div>';
+      if(locked[step] && s.solution){
+        html += '<button type="button" class="mq-solution-link" id="mqSolutionLink">&#128161; Solution</button>';
+      }
+      root.innerHTML = html;
+
+      root.querySelectorAll('.mq-opt').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(locked[step]) return;
+          var i = parseInt(btn.getAttribute('data-idx'), 10);
+          var s2 = steps[step];
+          if(s2.type === 'single'){
+            if(s2.options[i].correct){
+              selected[step] = [i];
+              locked[step] = true;
+              render();
+            } else {
+              btn.classList.add('mq-shake');
+              setTimeout(function(){ btn.classList.remove('mq-shake'); }, 300);
+            }
+          } else {
+            var pos = selected[step].indexOf(i);
+            if(pos > -1) selected[step].splice(pos,1); else selected[step].push(i);
+            render();
+          }
+        });
+      });
+      var backBtn = root.querySelector('#mqBack');
+      if(backBtn) backBtn.addEventListener('click', function(){ step--; render(); });
+      var checkItBtn = root.querySelector('#mqCheckIt');
+      if(checkItBtn) checkItBtn.addEventListener('click', function(){ locked[step] = true; render(); });
+      var nextBtn = root.querySelector('#mqNext');
+      if(nextBtn) nextBtn.addEventListener('click', function(){ step++; render(); });
+      var solLink = root.querySelector('#mqSolutionLink');
+      if(solLink) solLink.addEventListener('click', function(){
+        mqModalText.textContent = steps[step].solution;
+        mqModalBackdrop.classList.add('show');
+      });
+    }
+
+    function renderSuccess(){
+      var html = '<div class="mq-success">';
+      html += '<span class="mq-check-icon">&#10003;</span>';
+      html += '<p><b>Success!</b><br>' + successText + '</p>';
+      html += '<div class="mq-success-btns">';
+      html += '<button type="button" class="mq-btn-outline" id="mqStartOver">Start Over</button>';
+      html += '<button type="button" class="mq-btn" id="mqReview">Review Your Answers</button>';
+      html += '</div></div>';
+      root.innerHTML = html;
+      root.querySelector('#mqStartOver').addEventListener('click', function(){
+        locked = steps.map(function(){ return false; });
+        selected = steps.map(function(){ return []; });
+        step = 0;
+        render();
+      });
+      root.querySelector('#mqReview').addEventListener('click', function(){
+        step = 0;
+        render();
+      });
+    }
+
+    render();
+  }
+
+  var QUIZ1_STEPS = [
+    {
+      type:'single',
+      prompt:'What does "consecutive odd numbers" mean in this context?',
+      options:[
+        {text:'Whole numbers that follow one after another, like 5, 6, 7', correct:false, explain:''},
+        {text:'Odd numbers that differ by 2, following one after another, like 5, 7, 9', correct:true, explain:'Correct — consecutive odd numbers skip the even number in between, so each is 2 more than the last.'},
+        {text:'Numbers that are all multiples of the same odd number', correct:false, explain:''},
+        {text:'Any four odd numbers chosen in any order', correct:false, explain:''}
+      ]
+    },
+    {
+      type:'multi',
+      prompt:'If <i>x</i> is the smallest of the four consecutive odd numbers, which of these correctly represent the other three?',
+      solution:'The numbers are x, x+2, x+4, x+6 — each one 2 more than the last, since odd numbers are always 2 apart.',
+      options:[
+        {text:'<i>x</i> + 1', correct:false, explain:'<i>x</i> + 1 would be the very next whole number, not the next odd number — odd numbers are 2 apart, not 1.'},
+        {text:'<i>x</i> + 2', correct:true, explain:'Correct — adding 2 to an odd number gives the next odd number.'},
+        {text:'<i>x</i> + 4', correct:true, explain:'Correct — this is two odd numbers after <i>x</i> (<i>x</i>, <i>x</i>+2, <i>x</i>+4).'},
+        {text:'<i>x</i> + 6', correct:true, explain:'Correct — this is three odd numbers after <i>x</i> (<i>x</i>, <i>x</i>+2, <i>x</i>+4, <i>x</i>+6).'}
+      ]
+    },
+    {
+      type:'single',
+      prompt:'Which equation correctly models the word problem?',
+      options:[
+        {text:'4<i>x</i> + 12 = 3<i>x</i> + 23', correct:true, explain:'Correct — substituting <i>x</i> = 11: 4(11)+12 = 56, and 3(11)+23 = 56. The four numbers are 11, 13, 15, 17.'},
+        {text:'<i>x</i> + 12 = 3<i>x</i> + 23', correct:false, explain:''},
+        {text:'4<i>x</i> + 6 = 3<i>x</i> + 18', correct:false, explain:''},
+        {text:'4<i>x</i> + 12 = 3<i>x</i> + 18', correct:false, explain:''}
+      ]
+    },
+    {
+      type:'multi',
+      prompt:'Which of these words or phrases mean "increased by" or "plus"?',
+      solution:'"Sum", "more than" and "added to" all signal addition — "decreased by" and "less than" signal subtraction instead.',
+      options:[
+        {text:'Sum', correct:true, explain:'Correct — a sum is the result of adding.'},
+        {text:'More than', correct:true, explain:'Correct — "5 more than x" means x + 5.'},
+        {text:'Added to', correct:true, explain:'Correct — "added to" is another way to say "plus."'},
+        {text:'Decreased by', correct:false, explain:'This signals subtraction, not addition.'},
+        {text:'Less than', correct:false, explain:'This signals subtraction, not addition.'}
+      ]
+    }
+  ];
+
+  var QUIZ2_STEPS = [
+    {
+      type:'single',
+      prompt:'If <i>x</i> is Coach Jordan\'s current age, what does "four years ago" mean algebraically?',
+      options:[
+        {text:'<i>x</i> + 4', correct:false, explain:''},
+        {text:'<i>x</i> &minus; 4', correct:true, explain:'Correct — "four years ago" means we subtract 4 from her current age.'},
+        {text:'4 &minus; <i>x</i>', correct:false, explain:''},
+        {text:'4<i>x</i>', correct:false, explain:''}
+      ]
+    },
+    {
+      type:'multi',
+      prompt:'Which of these expressions correctly represent "one-third of her age eight years from now"?',
+      solution:'"Eight years from now" is x + 8, and "one-third of" that whole amount is (x+8)/3, which is the same as (1/3)(x+8).',
+      options:[
+        {text:'(<i>x</i> + 8) / 3', correct:true, explain:'Correct — add 8 first, then take a third of the whole amount.'},
+        {text:'(1/3)(<i>x</i> + 8)', correct:true, explain:'Correct — this is the same thing written as a fraction times the expression.'},
+        {text:'<i>x</i>/3 + 8', correct:false, explain:'This only takes a third of <i>x</i> and then adds 8 separately — the 8 needs to be added before dividing.'},
+        {text:'3(<i>x</i> + 8)', correct:false, explain:'This multiplies by 3 instead of dividing by 3.'},
+        {text:'(<i>x</i> &minus; 8) / 3', correct:false, explain:'This subtracts 8, which would mean eight years ago, not eight years from now.'}
+      ]
+    },
+    {
+      type:'single',
+      prompt:'Which equation models the situation?',
+      options:[
+        {text:'(<i>x</i> &minus; 4) / 2 = (<i>x</i> + 8) / 3', correct:true, explain:'Correct — substituting <i>x</i> = 28: (28−4)/2 = 12, and (28+8)/3 = 12. Coach Jordan is 28.'},
+        {text:'(<i>x</i> + 4) / 2 = (<i>x</i> &minus; 8) / 3', correct:false, explain:''},
+        {text:'(<i>x</i> &minus; 4) / 3 = (<i>x</i> + 8) / 2', correct:false, explain:''},
+        {text:'2(<i>x</i> &minus; 4) = 3(<i>x</i> + 8)', correct:false, explain:''}
+      ]
+    },
+    {
+      type:'multi',
+      prompt:'Which of these phrases mean "divide by 2" or "half of"?',
+      solution:'"Split in half," "cut in two equal parts," and "one-half of" all mean dividing by 2 — "double" and "twice as much" mean multiplying by 2 instead.',
+      options:[
+        {text:'Split in half', correct:true, explain:'Correct — splitting something in half means dividing it by 2.'},
+        {text:'Cut in two equal parts', correct:true, explain:'Correct — two equal parts means each part is divided by 2.'},
+        {text:'Double', correct:false, explain:'Doubling means multiplying by 2, the opposite of halving.'},
+        {text:'Twice as much', correct:false, explain:'This also means multiplying by 2.'},
+        {text:'One-half of', correct:true, explain:'Correct — "one-half of" is another way to say "divided by 2."'}
+      ]
+    }
+  ];
+
+  new MiniQuiz('quiz1', QUIZ1_STEPS, 'Excellent — you solved it! The four numbers are 11, 13, 15, and 17.');
+  new MiniQuiz('quiz2', QUIZ2_STEPS, 'Excellent — you solved it! Coach Jordan is 28 years old.');
+
+  // ---- Review questions: pick an answer (can change it) until submit ----
+  var submitted = false;
+  var REVIEW_QS = ['r1','r2','r3','r4','r5'];
+
+  document.querySelectorAll('.q').forEach(function(q){
+    var opts = q.querySelectorAll('.opt');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if(submitted) return;
+        opts.forEach(function(o){ o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        updateAnsweredCount();
+      });
+    });
+  });
+
+  function reviewQ(id){ return document.querySelector('.q[data-q="'+id+'"]'); }
+  function isAnswered(id){ return !!reviewQ(id).querySelector('.opt.selected'); }
+
+  function currentScore(){
+    var score = 0;
+    REVIEW_QS.forEach(function(id){
+      var picked = reviewQ(id).querySelector('.opt.selected');
+      if(picked && picked.getAttribute('data-correct') === 'true') score++;
+    });
+    return score;
+  }
+
+  function updateAnsweredCount(){
+    if(submitted) return;
+    var n = REVIEW_QS.filter(isAnswered).length;
+    document.getElementById('scoreText').textContent = n + ' / 5';
+  }
+
+  document.getElementById('resetQuiz').addEventListener('click', function(){
+    if(submitted) return;
+    REVIEW_QS.forEach(function(id){
+      reviewQ(id).querySelectorAll('.opt').forEach(function(o){ o.classList.remove('selected'); });
+    });
+    updateAnsweredCount();
+  });
+
+  function revealAnswers(){
+    document.querySelectorAll('.q').forEach(function(q){
+      var picked = q.querySelector('.opt.selected');
+      var fb = q.querySelector('.feedback');
+      q.querySelectorAll('.opt').forEach(function(o){
+        o.disabled = true;
+        if(o.getAttribute('data-correct') === 'true') o.classList.add('correct');
+      });
+      var right = !!picked && picked.getAttribute('data-correct') === 'true';
+      if(picked && !right) picked.classList.add('incorrect');
+      fb.textContent = right ? 'Correct!'
+        : picked ? 'Not quite. The correct answer is highlighted above.'
+        : 'Not answered. The correct answer is highlighted above.';
+      fb.classList.add('show', right ? 'good' : 'bad');
+    });
+    document.getElementById('scoreLabel').textContent = 'Score:';
+    document.getElementById('scoreText').textContent = currentScore() + ' / 5';
+    document.getElementById('resetQuiz').style.display = 'none';
+    document.body.classList.add('answers-revealed');
+    document.getElementById('teacherNotice').innerHTML =
+      '<b>Answers are in!</b> Correct answers are highlighted below. Click <b>Show teacher notes</b> to see how each question should be worked out.';
+    tBtn.hidden = false;
+    tBtn.disabled = false;
+    tBtn.textContent = 'Show teacher notes';
+  }
+
+  // ---- Submit to Google Sheet ----
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLfQABooT78IoxVmwR2ThKXZgkPYgTsOnvmGBVvW8AAP0OJ6KTg31ki5tsmNeGW9EZ/exec';
+  var ASSIGNMENT_NAME = '2026-12-16-equations-from-word-problems';
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitMsg = document.getElementById('submitMsg');
+  submitBtn.addEventListener('click', function(){
+    var name = document.getElementById('studentName').value.trim();
+    if(!name){
+      submitMsg.textContent = 'Please enter your name first.';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    var unanswered = REVIEW_QS.filter(function(id){ return !isAnswered(id); });
+    if(unanswered.length){
+      submitMsg.textContent = 'Please answer all 5 review questions before submitting (' + unanswered.length + ' left).';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    submitted = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    var payload = {
+      student: name,
+      assignment: ASSIGNMENT_NAME,
+      section: 'Review Quiz',
+      score: currentScore(),
+      total: 5
+    };
+    fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function(res){
+        if(!res.ok) throw new Error('Submit failed: ' + res.status);
+        revealAnswers();
+        document.getElementById('studentName').disabled = true;
+        submitBtn.style.display = 'none';
+        document.getElementById('finishBtn').style.display = 'inline-block';
+        submitMsg.textContent = 'Results sent! Scroll up to see the correct answers, and use "Show teacher notes" at the top for the explanations.';
+        submitMsg.className = 'submit-msg show good';
+      })
+      .catch(function(){
+        submitted = false;
+        submitMsg.textContent = 'Something went wrong sending your results. Please try again.';
+        submitMsg.className = 'submit-msg show bad';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Results';
+      });
+  });
+})();
+</script>
+</body>
+</html>
