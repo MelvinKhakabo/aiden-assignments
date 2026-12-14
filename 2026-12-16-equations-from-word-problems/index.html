@@ -58,7 +58,7 @@
       <span>Warm-Up: Operator Vocabulary (10 min)</span>
       <span>Problem 1: Four Consecutive Odd Numbers (20 min)</span>
       <span>Problem 2: Coach Jordan's Age (20 min)</span>
-      <span>Review Questions (10 min)</span>
+      <span>Master Check (10 min)</span>
     </div>
     <div class="obj-box">
       Learning objectives
@@ -83,7 +83,7 @@
   body.teacher-on.answers-revealed .teacher-only{display:block !important;}
 </style>
 <div class="teacher-bar">
-  <div class="teacher-notice" id="teacherNotice"><b>Heads up:</b> the correct answers will show after you hit <b>Submit Results</b> at the bottom of the page. After that, you can open the teacher notes here to see how each question should be worked out.</div>
+  <div class="teacher-notice" id="teacherNotice"><b>Heads up:</b> the correct answers will show after you hit <b>Submit Results</b> on the Master Check at the bottom of the page. After that, you can open the teacher notes here to see how each question should be worked out.</div>
   <button class="teacher-btn" id="teacherToggle" type="button" disabled hidden>Show teacher notes</button>
 </div>
 
@@ -148,9 +148,9 @@
       <button type="button" class="wordtile" data-correct="div">Split between</button>
       <button type="button" class="wordtile" data-correct="add">Increased by</button>
       <button type="button" class="wordtile" data-correct="sub">Less than</button>
-      <button type="button" class="wordtile" data-correct="div">Half of</button>
+      <button type="button" class="wordtile" data-correct="div">Shared equally among</button>
       <button type="button" class="wordtile" data-correct="add">Sum</button>
-      <button type="button" class="wordtile" data-correct="mul">Twice</button>
+      <button type="button" class="wordtile" data-correct="mul">Multiplied by</button>
       <button type="button" class="wordtile" data-correct="sub">Decreased by</button>
       <button type="button" class="wordtile" data-correct="add">Plus</button>
       <button type="button" class="wordtile" data-correct="div">Quotient</button>
@@ -158,7 +158,7 @@
       <button type="button" class="wordtile" data-correct="sub">Difference</button>
     </div>
     <div class="progress-line" id="vocabProgress">Not checked yet<button class="reset-link" id="vocabReset">reset</button></div>
-    <div class="teacher-only"><b>Teacher note:</b> If Aiden mistags "Half of" or "Split between" as Multiply, remind him that "of" after a fraction (half, third, quotient) signals division, while "of" after a whole number (e.g. "three of") usually signals multiplication &mdash; context matters, which is exactly why the two word problems below are worth working through carefully.</div>
+    <div class="teacher-only"><b>Teacher note:</b> If Aiden mistags "Split between" or "Shared equally among" as Multiply because more than one group is involved, remind him the question is always "is a total being broken into equal parts?" &mdash; if yes, that's division, no matter how many parts there are. This set intentionally avoids words like "twice" or "half of," which can each be read as either operation depending on context; the word problems below are where that kind of context-reading comes in.</div>
   </section>
 
   <!-- MINI-QUIZ SHARED STYLES -->
@@ -282,9 +282,9 @@
     .submit-msg.bad{color:#9c3320;}
   </style>
   <section class="card">
-    <h2><span class="step-badge">5</span>Review Questions</h2>
-    <p>Pick an answer for each question (you can change your mind). When you submit, you'll see which answers were right, and the teacher notes unlock.</p>
-    <div class="score-banner"><span><span id="scoreLabel">Answered:</span> <span id="scoreText">0 / 5</span></span><button class="reset-link" id="resetQuiz" style="margin:0;">reset quiz</button></div>
+    <h2><span class="step-badge">5</span>Master Check</h2>
+    <p>This isn't a new test — it's a quick check that the ideas from today have stuck. Pick an answer for each question (you can change your mind), then submit to see how you did and unlock the teacher notes.</p>
+    <div class="score-banner"><span><span id="scoreLabel">Answered:</span> <span id="scoreText">0 / 5</span></span><button class="reset-link" id="resetQuiz" style="margin:0;">reset master check</button></div>
 
     <div class="q" data-q="r1">
       <p class="prompt">1. The smallest of four consecutive odd numbers is <span class="expr">x</span>. What is the largest?</p>
@@ -748,7 +748,7 @@
     }
     var unanswered = REVIEW_QS.filter(function(id){ return !isAnswered(id); });
     if(unanswered.length){
-      submitMsg.textContent = 'Please answer all 5 review questions before submitting (' + unanswered.length + ' left).';
+      submitMsg.textContent = 'Please answer all 5 questions before submitting (' + unanswered.length + ' left).';
       submitMsg.className = 'submit-msg show bad';
       return;
     }
@@ -758,7 +758,7 @@
     var payload = {
       student: name,
       assignment: ASSIGNMENT_NAME,
-      section: 'Review Quiz',
+      section: 'Master Check',
       score: currentScore(),
       total: 5
     };
