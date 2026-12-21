@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Practice — Ratio and Proportion</title>
+<style>
+  :root{
+    --navy:#162447; --crimson:#9b1c31; --gold:#c9a227;
+    --bg:#faf6ec; --card:#ffffff; --ink:#20201c; --sub:#6a6558;
+    --line:#e3dcc8;
+    --good:#2f9e5b; --good-bg:#e7f6ec;
+    --bad:#d6472b; --bad-bg:#fcebe8;
+    --gold-bg:#f6eece;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  footer.site-footer{max-width:860px;margin:10px auto 0;padding:22px 16px 44px;text-align:center;font-size:.78rem;color:var(--sub);border-top:1px solid var(--line);}
+  footer.site-footer a{color:var(--crimson);text-decoration:none;font-weight:700;}
+  footer.site-footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+  header{position:relative;background:var(--navy);color:#fff;padding:36px 20px 30px;overflow:hidden;border-bottom:5px solid var(--gold);}
+  header::before{
+    content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48dGV4dCB4PSI2IiB5PSIzNCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IndoaXRlIj7OozwvdGV4dD48dGV4dCB4PSI4OCIgeT0iNzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSI+z4A8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjEyMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZpbGw9IndoaXRlIj7iiKs8L3RleHQ+PHRleHQgeD0iMTA0IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSJ3aGl0ZSI+eMKyPC90ZXh0Pjwvc3ZnPg==");
+    background-repeat:repeat;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px;position:relative;}
+  .crest{
+    width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+    font-size:1.2rem;color:var(--gold);font-weight:700;
+  }
+  header h1{margin:0 0 4px;font-size:1.8rem;font-weight:700;}
+  header p.tag{margin:0 0 16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .agenda{display:flex;flex-wrap:wrap;gap:10px;}
+  .agenda span{background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.35);border-radius:3px;padding:6px 14px;font-size:.8rem;white-space:nowrap;}
+  .obj-box{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);border-radius:4px;padding:14px 16px;margin-top:18px;font-size:.9rem;}
+  .obj-box ul{margin:6px 0 0;padding-left:20px;}
+</style>
+<header>
+  <div class="wrap">
+    <div class="crest">&Sigma;</div>
+    <p class="tag">Grade 7 &middot; Holiday Practice &middot; Topic 4 of 6</p>
+    <h1>Ratio and Proportion</h1>
+    <div class="agenda" style="margin-top:16px;">
+      <span>5 Questions</span>
+      <span>Work at your own pace</span>
+      <span>Review with mum or your teacher after</span>
+    </div>
+    <div class="obj-box">
+      What this covers
+      <ul>
+        <li>Simplifying ratios</li>
+        <li>Sharing an amount in a given ratio (2 and 3 parts)</li>
+        <li>Solving a proportion</li>
+        <li>A real-world ratio word problem</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- TEACHER NOTES TOGGLE (global) -->
+<style>
+  .teacher-bar{max-width:860px;margin:16px auto 0;padding:0 16px;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap;}
+  .teacher-btn{background:var(--gold-bg);color:var(--crimson);border:1px solid #e5d49a;border-radius:3px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;}
+  .teacher-btn:hover:not(:disabled){background:#efe0ad;}
+  .teacher-btn:disabled{opacity:.6;cursor:default;}
+  .teacher-notice{flex:1;background:var(--gold-bg);border:1px solid #e5d49a;border-left:4px solid var(--crimson);border-radius:3px;padding:9px 14px;font-size:.85rem;color:#3d3315;}
+  .teacher-notice b{color:var(--crimson);}
+  body.teacher-on.answers-revealed .teacher-only{display:block !important;}
+</style>
+<div class="teacher-bar">
+  <div class="teacher-notice" id="teacherNotice"><b>Heads up:</b> correct answers show after you hit <b>Submit Results</b> at the bottom of the page. After that, open the worked-solution notes here to see how each question is done.</div>
+  <button class="teacher-btn" id="teacherToggle" type="button" disabled hidden>Show worked solutions</button>
+</div>
+
+<main class="wrap" style="padding-bottom:40px;">
+
+  <style>
+    section{margin-top:28px;}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;}
+    h2{font-size:1.2rem;margin:0 0 10px;}
+    .step-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--crimson);color:#fff;font-size:.8rem;font-weight:700;margin-right:8px;}
+    .teacher-only{display:none;background:var(--gold-bg);border:1px dashed #c9a227;border-radius:4px;padding:12px 14px;margin-top:14px;font-size:.88rem;color:#3d3315;}
+    .teacher-only b{color:var(--crimson);}
+    .q{margin-top:0;}
+    .q p.prompt{font-weight:600;margin:0 0 10px;}
+    .feedback{font-size:.88rem;margin-top:8px;padding:10px 12px;border-radius:4px;display:none;}
+    .feedback.show{display:block;}
+    .feedback.good{background:var(--good-bg);color:#1f6b3d;}
+    .feedback.bad{background:var(--bad-bg);color:#9c3320;}
+    .answer-box{padding:10px 14px;border:1px solid var(--line);border-radius:4px;font-family:inherit;font-size:1rem;width:140px;max-width:100%;}
+    .answer-box:disabled{background:#f3f1e9;}
+    .answer-box.correct{border-color:var(--good);background:var(--good-bg);}
+    .answer-box.incorrect{border-color:var(--bad);background:var(--bad-bg);}
+    .hint{font-size:.8rem;color:var(--sub);margin-top:4px;}
+    .box-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;}
+    .box-field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px;color:var(--navy);}
+    .progress-line{font-size:.85rem;color:var(--sub);margin-top:12px;}
+    .score-banner{background:var(--gold-bg);border-radius:4px;padding:14px 18px;font-weight:700;color:var(--navy);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+    .submit-box{background:var(--gold-bg);border:1px solid #e5d49a;border-radius:4px;padding:18px 20px;margin-top:20px;}
+    .submit-box label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--navy);}
+    .submit-box input[type=text]{width:100%;max-width:280px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-family:inherit;font-size:.95rem;margin-bottom:12px;}
+    .submit-btn{background:var(--crimson);color:#fff;border:none;border-radius:4px;padding:10px 22px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;}
+    a.submit-btn{text-decoration:none;}
+    .submit-btn:hover{background:#7d1627;}
+    .submit-btn:disabled{opacity:.6;cursor:default;}
+    .submit-msg{margin-top:10px;font-size:.88rem;display:none;}
+    .submit-msg.show{display:block;}
+    .submit-msg.good{color:#1f6b3d;}
+    .submit-msg.bad{color:#9c3320;}
+  </style>
+
+  <!-- Q1 -->
+  <section class="card">
+    <div class="q" data-q="q1">
+      <p class="prompt"><span class="step-badge">1</span>Simplify the ratio <i>42 : 56</i> to its lowest terms.</p>
+      <div class="box-row">
+        <div class="box-field"><label for="q1-box1">First term</label><input type="text" id="q1-box1" class="answer-box" data-truth="3"></div>
+        <div class="box-field"><label for="q1-box2">Second term</label><input type="text" id="q1-box2" class="answer-box" data-truth="4"></div>
+      </div>
+      <div class="hint">Enter whole numbers.</div>
+      <div class="feedback"></div>
+      <div class="teacher-only"><b>Worked solution:</b> The GCF of 42 and 56 is 14. 42 &divide; 14 = 3, 56 &divide; 14 = 4. So the ratio in lowest terms is 3 : 4.</div>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="card">
+    <div class="q" data-q="q2">
+      <p class="prompt"><span class="step-badge">2</span>Share 1200 shillings between Alex and Ben in the ratio <i>5 : 7</i>. How much does each person get?</p>
+      <div class="box-row">
+        <div class="box-field"><label for="q2-box1">Alex</label><input type="text" id="q2-box1" class="answer-box" data-truth="500"></div>
+        <div class="box-field"><label for="q2-box2">Ben</label><input type="text" id="q2-box2" class="answer-box" data-truth="700"></div>
+      </div>
+      <div class="hint">Enter whole shilling amounts.</div>
+      <div class="feedback"></div>
+      <div class="teacher-only"><b>Worked solution:</b> Total parts = 5 + 7 = 12. One part = 1200 &divide; 12 = 100. Alex = 5 &times; 100 = 500. Ben = 7 &times; 100 = 700.</div>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="card">
+    <div class="q" data-q="q3">
+      <p class="prompt"><span class="step-badge">3</span>Share 1800 shillings among X, Y, and Z in the ratio <i>2 : 3 : 4</i>. How much does each person get?</p>
+      <div class="box-row">
+        <div class="box-field"><label for="q3-box1">X</label><input type="text" id="q3-box1" class="answer-box" data-truth="400"></div>
+        <div class="box-field"><label for="q3-box2">Y</label><input type="text" id="q3-box2" class="answer-box" data-truth="600"></div>
+        <div class="box-field"><label for="q3-box3">Z</label><input type="text" id="q3-box3" class="answer-box" data-truth="800"></div>
+      </div>
+      <div class="hint">Enter whole shilling amounts.</div>
+      <div class="feedback"></div>
+      <div class="teacher-only"><b>Worked solution:</b> Total parts = 2 + 3 + 4 = 9. One part = 1800 &divide; 9 = 200. X = 2 &times; 200 = 400. Y = 3 &times; 200 = 600. Z = 4 &times; 200 = 800.</div>
+    </div>
+  </section>
+
+  <!-- Q4 -->
+  <section class="card">
+    <div class="q" data-q="q4">
+      <p class="prompt"><span class="step-badge">4</span>Solve for <i>x</i>: <i>5/8 = x/40</i></p>
+      <div class="box-row">
+        <div class="box-field"><label for="q4-box1">x =</label><input type="text" id="q4-box1" class="answer-box" data-truth="25"></div>
+      </div>
+      <div class="hint">Enter a whole number.</div>
+      <div class="feedback"></div>
+      <div class="teacher-only"><b>Worked solution:</b> Cross-multiply: 8x = 5 &times; 40 = 200. x = 200 &divide; 8 = 25.</div>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="card">
+    <div class="q" data-q="q5">
+      <p class="prompt"><span class="step-badge">5</span>A recipe uses flour and sugar in the ratio <i>5 : 2</i>. If you use 450g of flour, how much sugar is needed?</p>
+      <div class="box-row">
+        <div class="box-field"><label for="q5-box1">Sugar (g)</label><input type="text" id="q5-box1" class="answer-box" data-truth="180"></div>
+      </div>
+      <div class="hint">Enter a whole number of grams.</div>
+      <div class="feedback"></div>
+      <div class="teacher-only"><b>Worked solution:</b> One part = 450 &divide; 5 = 90. Sugar = 2 &times; 90 = 180g.</div>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="card">
+    <h2>Submit Your Answers</h2>
+    <div class="score-banner"><span><span id="scoreLabel">Answered:</span> <span id="scoreText">0 / 5</span></span></div>
+    <div class="submit-box">
+      <label for="studentName">Your name</label>
+      <input type="text" id="studentName" placeholder="e.g. Aiden">
+      <div>
+        <button class="submit-btn" id="submitBtn" type="button">Submit Results</button>
+        <a class="submit-btn" id="finishBtn" href="../thank-you.html" style="display:none;">Finish</a>
+      </div>
+      <div class="submit-msg" id="submitMsg"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Built by <a href="https://melvinkhakabo-portfolio.vercel.app/" target="_blank" rel="noopener">Melvin Khakabo</a>
+</footer>
+
+<script>
+(function(){
+  var tBtn = document.getElementById('teacherToggle');
+  tBtn.addEventListener('click', function(){
+    if(tBtn.disabled || !document.body.classList.contains('answers-revealed')) return;
+    document.body.classList.toggle('teacher-on');
+    tBtn.textContent = document.body.classList.contains('teacher-on') ? 'Hide worked solutions' : 'Show worked solutions';
+  });
+
+  var submitted = false;
+
+  function parseNum(raw){
+    if(raw === null || raw === undefined) return NaN;
+    var s = String(raw).trim();
+    if(!s) return NaN;
+    s = s.replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\u2044/g,'/');
+    s = s.replace(/^x\s*=\s*/i,'').replace(/^k?shs?\.?\s*/i,'');
+    s = s.replace(/\s*(\/[=-]|k?shs?|shillings?|g|grams?)\.?$/i,'');
+    var fracMap = {'¼':'1/4','½':'1/2','¾':'3/4','⅓':'1/3','⅔':'2/3','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅚':'5/6','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'};
+    Object.keys(fracMap).forEach(function(k){ s = s.split(k).join(' ' + fracMap[k]); });
+    s = s.trim().replace(/\s+/g,' ');
+    var neg = false;
+    if(s.charAt(0) === '-'){ neg = true; s = s.slice(1).trim(); }
+    else if(s.charAt(0) === '+'){ s = s.slice(1).trim(); }
+    var mixed = s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if(mixed){
+      var val = (+mixed[1]) + (+mixed[2])/(+mixed[3]);
+      return neg ? -val : val;
+    }
+    var frac = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if(frac){
+      var val2 = (+frac[1])/(+frac[2]);
+      return neg ? -val2 : val2;
+    }
+    // Anything that isn't one complete number is unreadable, not a guess from its first digits.
+    if(!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return neg ? -parseFloat(s) : parseFloat(s);
+  }
+  function closeEnough(a,b,tol){ tol = (tol === undefined) ? 0.01 : tol; return !isNaN(a) && Math.abs(a-b) < tol; }
+
+  var QS = ['q1','q2','q3','q4','q5'];
+
+  document.querySelectorAll('.q .answer-box').forEach(function(box){
+    box.addEventListener('input', updateProgress);
+  });
+
+  function qEl(id){ return document.querySelector('.q[data-q="' + id + '"]'); }
+  function qBoxes(id){ return qEl(id).querySelectorAll('.answer-box'); }
+
+  function answered(id){
+    return Array.prototype.every.call(qBoxes(id), function(b){ return b.value.trim().length > 0; });
+  }
+  function readable(id){
+    return Array.prototype.every.call(qBoxes(id), function(b){ return isFinite(parseNum(b.value)); });
+  }
+  function lockBoxes(lock){
+    document.querySelectorAll('.q .answer-box').forEach(function(b){ b.disabled = lock; });
+  }
+  function correct(id){
+    return Array.prototype.every.call(qBoxes(id), function(b){
+      return closeEnough(parseNum(b.value), parseFloat(b.getAttribute('data-truth')), 0.01);
+    });
+  }
+  function reveal(id){
+    Array.prototype.forEach.call(qBoxes(id), function(b){
+      b.disabled = true;
+      var ok = closeEnough(parseNum(b.value), parseFloat(b.getAttribute('data-truth')), 0.01);
+      b.classList.add(ok ? 'correct' : 'incorrect');
+    });
+  }
+
+  function updateProgress(){
+    if(submitted) return;
+    var n = QS.filter(answered).length;
+    document.getElementById('scoreText').textContent = n + ' / 5';
+  }
+
+  function currentScore(){
+    return QS.filter(correct).length;
+  }
+
+  var ANSWERS = {
+    q1: '3 : 4.',
+    q2: 'Alex gets 500 shillings and Ben gets 700 shillings.',
+    q3: 'X gets 400, Y gets 600 and Z gets 800 shillings.',
+    q4: 'x = 25.',
+    q5: '180 g of sugar.'
+  };
+
+  function revealAnswers(){
+    QS.forEach(function(id){
+      reveal(id);
+      var q = qEl(id);
+      var fb = q.querySelector('.feedback');
+      var right = correct(id);
+      fb.textContent = right ? 'Correct!' : 'Not quite. Correct answer: ' + ANSWERS[id];
+      fb.classList.add('show', right ? 'good' : 'bad');
+    });
+    document.getElementById('scoreLabel').textContent = 'Score:';
+    document.getElementById('scoreText').textContent = currentScore() + ' / 5';
+    document.body.classList.add('answers-revealed');
+    document.getElementById('teacherNotice').innerHTML =
+      '<b>Answers are in!</b> Each question below now shows its correct answer. Click <b>Show worked solutions</b> to see how each question is done.';
+    tBtn.hidden = false;
+    tBtn.disabled = false;
+    tBtn.textContent = 'Show worked solutions';
+  }
+
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyLfQABooT78IoxVmwR2ThKXZgkPYgTsOnvmGBVvW8AAP0OJ6KTg31ki5tsmNeGW9EZ/exec';
+  var ASSIGNMENT_NAME = '2026-12-21-december-holiday-practice';
+  var SECTION_NAME = 'Topic 4: Ratio and Proportion';
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitMsg = document.getElementById('submitMsg');
+  submitBtn.addEventListener('click', function(){
+    var name = document.getElementById('studentName').value.trim();
+    if(!name){
+      submitMsg.textContent = 'Please enter your name first.';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    var unanswered = QS.filter(function(id){ return !answered(id); });
+    if(unanswered.length){
+      submitMsg.textContent = 'Please answer all 5 questions before submitting (' + unanswered.length + ' left).';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    var unreadable = QS.filter(function(id){ return !readable(id); });
+    if(unreadable.length){
+      submitMsg.textContent = 'Please check question ' + unreadable.map(function(id){ return id.slice(1); }).join(', ') +
+        '. Each box needs a single number, with no extra words or symbols.';
+      submitMsg.className = 'submit-msg show bad';
+      return;
+    }
+    submitted = true;
+    lockBoxes(true);
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    var payload = {
+      student: name,
+      assignment: ASSIGNMENT_NAME,
+      section: SECTION_NAME,
+      score: currentScore(),
+      total: 5
+    };
+    fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function(res){
+        if(!res.ok) throw new Error('Submit failed: ' + res.status);
+        revealAnswers();
+        document.getElementById('studentName').disabled = true;
+        submitBtn.style.display = 'none';
+        document.getElementById('finishBtn').style.display = 'inline-block';
+        submitMsg.textContent = 'Results sent! Scroll up to see the correct answers, and use "Show worked solutions" at the top for explanations.';
+        submitMsg.className = 'submit-msg show good';
+      })
+      .catch(function(){
+        submitted = false;
+        lockBoxes(false);
+        submitMsg.textContent = 'Something went wrong sending your results. Please try again.';
+        submitMsg.className = 'submit-msg show bad';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Results';
+      });
+  });
+})();
+</script>
+</body>
+</html>
