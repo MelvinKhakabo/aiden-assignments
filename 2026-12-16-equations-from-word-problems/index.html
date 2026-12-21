@@ -174,6 +174,7 @@
     .mq-opt.mq-selected{border-color:var(--gold);background:rgba(201,162,39,.18);}
     .mq-opt.mq-correct{background:var(--good-bg);border-color:var(--good);color:#1f6b3d;}
     .mq-opt.mq-incorrect{background:var(--bad-bg);border-color:var(--bad);color:#9c3320;}
+    .mq-opt.mq-missed{border:2px dashed var(--gold);}
     .mq-opt.mq-shake{animation:mqshake .3s;}
     @keyframes mqshake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
     .mq-explain{font-size:.85rem;margin:-4px 0 9px 20px;padding:8px 10px;border-radius:4px;}
@@ -287,38 +288,38 @@
     <div class="score-banner"><span><span id="scoreLabel">Answered:</span> <span id="scoreText">0 / 5</span></span><button class="reset-link" id="resetQuiz" style="margin:0;">reset master check</button></div>
 
     <div class="q" data-q="r1">
-      <p class="prompt">1. The smallest of four consecutive odd numbers is <span class="expr">x</span>. What is the largest?</p>
-      <button class="opt" data-correct="false"><span class="expr">x</span> + 2</button>
+      <p class="prompt">1. The smallest of <b>five</b> consecutive odd numbers is <span class="expr">x</span>. What is the largest?</p>
       <button class="opt" data-correct="false"><span class="expr">x</span> + 4</button>
-      <button class="opt" data-correct="true"><span class="expr">x</span> + 6</button>
-      <button class="opt" data-correct="false"><span class="expr">x</span> + 8</button>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 5</button>
+      <button class="opt" data-correct="true"><span class="expr">x</span> + 8</button>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 10</button>
       <div class="feedback"></div>
     </div>
 
     <div class="q" data-q="r2">
-      <p class="prompt">2. If 4<span class="expr">x</span> + 12 = 3<span class="expr">x</span> + 23, what is <span class="expr">x</span>?</p>
-      <button class="opt" data-correct="false">9</button>
-      <button class="opt" data-correct="true">11</button>
+      <p class="prompt">2. If 5<span class="expr">x</span> + 8 = 3<span class="expr">x</span> + 26, what is <span class="expr">x</span>?</p>
+      <button class="opt" data-correct="true">9</button>
       <button class="opt" data-correct="false">13</button>
-      <button class="opt" data-correct="false">23</button>
+      <button class="opt" data-correct="false">17</button>
+      <button class="opt" data-correct="false">18</button>
       <div class="feedback"></div>
     </div>
 
     <div class="q" data-q="r3">
-      <p class="prompt">3. If <span class="expr">x</span> is Coach Jordan's current age, which expression means "her age four years ago"?</p>
-      <button class="opt" data-correct="false"><span class="expr">x</span> + 4</button>
-      <button class="opt" data-correct="true"><span class="expr">x</span> &minus; 4</button>
-      <button class="opt" data-correct="false">4 &minus; <span class="expr">x</span></button>
-      <button class="opt" data-correct="false">4<span class="expr">x</span></button>
+      <p class="prompt">3. If <span class="expr">x</span> is Sam's current age, which expression means "Sam's age six years ago"?</p>
+      <button class="opt" data-correct="false"><span class="expr">x</span> + 6</button>
+      <button class="opt" data-correct="false">6 &minus; <span class="expr">x</span></button>
+      <button class="opt" data-correct="false">6<span class="expr">x</span></button>
+      <button class="opt" data-correct="true"><span class="expr">x</span> &minus; 6</button>
       <div class="feedback"></div>
     </div>
 
     <div class="q" data-q="r4">
-      <p class="prompt">4. Solve for <span class="expr">x</span>: (<span class="expr">x</span> &minus; 4) / 2 = (<span class="expr">x</span> + 8) / 3</p>
-      <button class="opt" data-correct="false">20</button>
-      <button class="opt" data-correct="false">24</button>
-      <button class="opt" data-correct="true">28</button>
-      <button class="opt" data-correct="false">32</button>
+      <p class="prompt">4. Solve for <span class="expr">x</span>: (<span class="expr">x</span> &minus; 3) / 2 = (<span class="expr">x</span> + 6) / 3</p>
+      <button class="opt" data-correct="false">&minus;24</button>
+      <button class="opt" data-correct="false">3</button>
+      <button class="opt" data-correct="false">9</button>
+      <button class="opt" data-correct="true">21</button>
       <div class="feedback"></div>
     </div>
 
@@ -471,6 +472,13 @@
       return n;
     }
 
+    // Single steps only lock on the right answer; multi steps need the exact set of correct options.
+    function stepRight(i){
+      return steps[i].options.every(function(opt, j){
+        return opt.correct === (selected[i].indexOf(j) > -1);
+      });
+    }
+
     function render(){
       if(step === steps.length){
         renderSuccess();
@@ -490,12 +498,15 @@
             if(opt.correct) cls += ' mq-correct';
           } else {
             if(isSel) cls += opt.correct ? ' mq-correct' : ' mq-incorrect';
+            else if(opt.correct) cls += ' mq-missed';
           }
         }
         html += '<button type="button" class="' + cls + '" data-idx="' + i + '" ' + (locked[step] ? 'disabled' : '') + '>' +
                 '<span class="mq-letter">' + letter(i) + '</span>' + opt.text + '</button>';
-        if(locked[step] && ((s.type === 'single' && opt.correct) || (s.type === 'multi' && isSel))){
-          html += '<div class="mq-explain ' + (opt.correct ? 'good' : 'bad') + '">' + opt.explain + '</div>';
+        if(locked[step] && (opt.correct || (s.type === 'multi' && isSel))){
+          var missed = s.type === 'multi' && opt.correct && !isSel;
+          html += '<div class="mq-explain ' + (opt.correct && !missed ? 'good' : 'bad') + '">' +
+                  (missed ? '<b>You missed this one:</b> ' + opt.explain.replace(/^Correct — /, '') : opt.explain) + '</div>';
         }
       });
       html += '<div class="mq-controls">';
@@ -546,9 +557,16 @@
     }
 
     function renderSuccess(){
+      var wrong = [];
+      steps.forEach(function(s, i){ if(!stepRight(i)) wrong.push(i + 1); });
       var html = '<div class="mq-success">';
-      html += '<span class="mq-check-icon">&#10003;</span>';
-      html += '<p><b>Success!</b><br>' + successText + '</p>';
+      if(wrong.length){
+        html += '<p><b>Not quite there yet</b><br>Look again at question' + (wrong.length > 1 ? 's ' : ' ') + wrong.join(' and ') +
+                '. Review your answers to see what went wrong, or start over and try again.</p>';
+      } else {
+        html += '<span class="mq-check-icon">&#10003;</span>';
+        html += '<p><b>Success!</b><br>' + successText + '</p>';
+      }
       html += '<div class="mq-success-btns">';
       html += '<button type="button" class="mq-btn-outline" id="mqStartOver">Start Over</button>';
       html += '<button type="button" class="mq-btn" id="mqReview">Review Your Answers</button>';
