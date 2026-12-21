@@ -107,6 +107,13 @@
     .answer-box:disabled{background:#f3f1e9;}
     .answer-box.correct{border-color:var(--good);background:var(--good-bg);}
     .answer-box.incorrect{border-color:var(--bad);background:var(--bad-bg);}
+    .diagram{display:block;width:100%;max-width:360px;height:auto;margin:0 0 12px;}
+    .diagram text{font-family:inherit;font-size:14px;fill:var(--ink);}
+    .diagram .edge{stroke:var(--navy);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    .diagram .ext{stroke:var(--navy);stroke-width:2;stroke-dasharray:6 5;}
+    .diagram .known{stroke:var(--gold);stroke-width:2.5;fill:none;}
+    .diagram .ask{stroke:var(--crimson);stroke-width:2.5;fill:none;}
+    .diagram .q-mark{fill:var(--crimson);font-weight:700;font-size:18px;}
     .hint{font-size:.8rem;color:var(--sub);margin-top:4px;}
     .classify-wrap{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;}
     .classify-card{background:#fff;border:2px solid var(--line);border-radius:4px;padding:12px 16px;min-width:160px;text-align:center;}
@@ -173,7 +180,7 @@
   <section class="card">
     <div class="q" data-q="q2">
       <p class="prompt"><span class="step-badge">2</span>A triangle has two angles measuring 72&deg; and 55&deg;. What is the measure of the third angle?</p>
-      <input type="text" class="answer-box" placeholder="your answer (degrees)">
+      <input type="text" class="answer-box" placeholder="your answer">
       <div class="hint">Enter a whole number of degrees.</div>
       <div class="feedback"></div>
       <div class="teacher-only"><b>Worked solution:</b> The interior angles of a triangle always sum to 180&deg;. 180 &minus; 72 &minus; 55 = 53&deg;.</div>
@@ -184,7 +191,18 @@
   <section class="card">
     <div class="q" data-q="q3">
       <p class="prompt"><span class="step-badge">3</span>A piece of roof truss meets the base of a triangle at an interior angle of 65&deg;. What is the measure of the exterior angle at that same vertex?</p>
-      <input type="text" class="answer-box" placeholder="your answer (degrees)">
+      <svg class="diagram" viewBox="0 0 360 190" role="img" aria-label="A triangle with its base extended to the right. The interior angle at the right-hand base corner is 65 degrees. The exterior angle beside it is marked with a question mark.">
+        <path class="edge" d="M60 150 L230 150 L179.3 41.2 Z"/>
+        <line class="ext" x1="230" y1="150" x2="340" y2="150"/>
+        <path class="known" d="M202 150 A28 28 0 0 1 218.2 124.6"/>
+        <path class="ask" d="M270 150 A40 40 0 0 0 213.1 113.7"/>
+        <text x="184" y="130" text-anchor="middle">65&deg;</text>
+        <text class="q-mark" x="262" y="108" text-anchor="middle">?</text>
+        <text x="145" y="172" text-anchor="middle">base</text>
+        <text x="285" y="172" text-anchor="middle">base extended</text>
+        <text x="212" y="76">roof truss</text>
+      </svg>
+      <input type="text" class="answer-box" placeholder="your answer">
       <div class="hint">Enter a whole number of degrees.</div>
       <div class="feedback"></div>
       <div class="teacher-only"><b>Worked solution:</b> An exterior angle and its adjacent interior angle form a straight line, so they add up to 180&deg;. 180 &minus; 65 = 115&deg;.</div>
@@ -208,7 +226,20 @@
   <section class="card">
     <div class="q" data-q="q5">
       <p class="prompt"><span class="step-badge">5</span>A piece of crown molding fits across the corner where a wall meets the ceiling at 90&deg;. The angle between the molding and the wall (the spring angle) is 42&deg;. What is the third angle of the triangle formed by the wall, the ceiling, and the molding?</p>
-      <input type="text" class="answer-box" placeholder="your answer (degrees)">
+      <svg class="diagram" viewBox="0 0 360 215" role="img" aria-label="A wall and a ceiling meet at a 90 degree corner. The molding slopes across the corner, making a triangle. The angle between the molding and the wall is 42 degrees. The angle between the molding and the ceiling is marked with a question mark.">
+        <path class="edge" d="M80 205 L80 40 L300 40"/>
+        <line class="edge" x1="80" y1="170" x2="197" y2="40"/>
+        <path class="known" d="M94 40 L94 54 L80 54"/>
+        <path class="known" d="M80 134 A36 36 0 0 1 104.1 143.2"/>
+        <path class="ask" d="M167 40 A30 30 0 0 0 176.9 62.3"/>
+        <text x="112" y="69" text-anchor="middle">90&deg;</text>
+        <text x="101" y="124" text-anchor="middle">42&deg;</text>
+        <text class="q-mark" x="156" y="65" text-anchor="middle">?</text>
+        <text x="68" y="110" text-anchor="end">wall</text>
+        <text x="190" y="28" text-anchor="middle">ceiling</text>
+        <text x="150" y="120">molding</text>
+      </svg>
+      <input type="text" class="answer-box" placeholder="your answer">
       <div class="hint">Enter a whole number of degrees.</div>
       <div class="feedback"></div>
       <div class="teacher-only"><b>Worked solution:</b> The molding, wall, and ceiling form a triangle, so the angles sum to 180&deg;. 180 &minus; 90 &minus; 42 = 48&deg;.</div>
